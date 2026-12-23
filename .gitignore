@@ -1,5 +1,30 @@
+# build and local output
 node_modules/
 out/
 shots/
+.work/
+*.log
 .DS_Store
 Thumbs.db
+
+# local settings and secrets
+.env*
+wiki.config.local.json
+
+# AI tooling, never committed
+.claude/
+CLAUDE.md
+AGENTS.md
+GEMINI.md
+.codex/
+.cursor/
+.cursorrules
+.windsurf/
+.aider*
+.github/copilot-instructions.md
+.mcp.json
+codex_*/
+briefs/
+prompts/
+__pycache__/
+*.pyc

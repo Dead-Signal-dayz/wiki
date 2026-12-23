@@ -1,0 +1,1838 @@
+[
+ {
+  "n": "Chernogorsk",
+  "t": "Capital",
+  "x": 6779,
+  "z": 2322
+ },
+ {
+  "n": "Novodmitrovsk",
+  "t": "Capital",
+  "x": 11340,
+  "z": 14391
+ },
+ {
+  "n": "Novoselki",
+  "t": "City",
+  "x": 6116,
+  "z": 3256
+ },
+ {
+  "n": "Dubovo",
+  "t": "City",
+  "x": 6755,
+  "z": 3595
+ },
+ {
+  "n": "Vysotovo",
+  "t": "City",
+  "x": 5701,
+  "z": 2556
+ },
+ {
+  "n": "Zelenogorsk",
+  "t": "City",
+  "x": 2796,
+  "z": 5166
+ },
+ {
+  "n": "Berezino",
+  "t": "City",
+  "x": 12372,
+  "z": 9761
+ },
+ {
+  "n": "Elektrozavodsk",
+  "t": "City",
+  "x": 10287,
+  "z": 1993
+ },
+ {
+  "n": "Novaya Petrovka",
+  "t": "City",
+  "x": 3477,
+  "z": 12931
+ },
+ {
+  "n": "Gorka",
+  "t": "City",
+  "x": 9524,
+  "z": 8945
+ },
+ {
+  "n": "Solnechny",
+  "t": "City",
+  "x": 13488,
+  "z": 6226
+ },
+ {
+  "n": "Stary Sobor",
+  "t": "City",
+  "x": 6114,
+  "z": 7849
+ },
+ {
+  "n": "Vybor",
+  "t": "City",
+  "x": 3910,
+  "z": 9020
+ },
+ {
+  "n": "Severograd",
+  "t": "City",
+  "x": 8168,
+  "z": 12574
+ },
+ {
+  "n": "Bor",
+  "t": "Village",
+  "x": 3316,
+  "z": 4071
+ },
+ {
+  "n": "Svetloyarsk",
+  "t": "City",
+  "x": 13990,
+  "z": 13264
+ },
+ {
+  "n": "Krasnostav",
+  "t": "City",
+  "x": 11203,
+  "z": 12341
+ },
+ {
+  "n": "Chernaya Polyana",
+  "t": "City",
+  "x": 12159,
+  "z": 13770
+ },
+ {
+  "n": "Polyana",
+  "t": "City",
+  "x": 10794,
+  "z": 8160
+ },
+ {
+  "n": "Tulga",
+  "t": "Village",
+  "x": 12768,
+  "z": 4384
+ },
+ {
+  "n": "Msta",
+  "t": "Village",
+  "x": 11334,
+  "z": 5421
+ },
+ {
+  "n": "Staroye",
+  "t": "Village",
+  "x": 10213,
+  "z": 5385
+ },
+ {
+  "n": "Shakhovka",
+  "t": "Village",
+  "x": 9729,
+  "z": 6567
+ },
+ {
+  "n": "Dolina",
+  "t": "Village",
+  "x": 11285,
+  "z": 6634
+ },
+ {
+  "n": "Orlovets",
+  "t": "Village",
+  "x": 12250,
+  "z": 7253
+ },
+ {
+  "n": "Novy Sobor",
+  "t": "Village",
+  "x": 7124,
+  "z": 7775
+ },
+ {
+  "n": "Kabanino",
+  "t": "Village",
+  "x": 5301,
+  "z": 8646
+ },
+ {
+  "n": "Mogilevka",
+  "t": "Village",
+  "x": 7650,
+  "z": 5096
+ },
+ {
+  "n": "Nadezhdino",
+  "t": "Village",
+  "x": 5894,
+  "z": 4780
+ },
+ {
+  "n": "Guglovo",
+  "t": "Village",
+  "x": 8445,
+  "z": 6579
+ },
+ {
+  "n": "Kamyshovo",
+  "t": "Village",
+  "x": 12170,
+  "z": 3458
+ },
+ {
+  "n": "Pusta",
+  "t": "Village",
+  "x": 9197,
+  "z": 3873
+ },
+ {
+  "n": "Dubrovka",
+  "t": "Village",
+  "x": 10324,
+  "z": 9888
+ },
+ {
+  "n": "Vyshnaya Dubrovka",
+  "t": "Village",
+  "x": 9927,
+  "z": 10469
+ },
+ {
+  "n": "Khelm",
+  "t": "Village",
+  "x": 12329,
+  "z": 10771
+ },
+ {
+  "n": "Olsha",
+  "t": "Village",
+  "x": 13402,
+  "z": 12898
+ },
+ {
+  "n": "Gvozdno",
+  "t": "Village",
+  "x": 8645,
+  "z": 11934
+ },
+ {
+  "n": "Grishino",
+  "t": "Village",
+  "x": 5980,
+  "z": 10257
+ },
+ {
+  "n": "Rogovo",
+  "t": "Village",
+  "x": 4802,
+  "z": 6748
+ },
+ {
+  "n": "Pogorevka",
+  "t": "Village",
+  "x": 4445,
+  "z": 6322
+ },
+ {
+  "n": "Pustoshka",
+  "t": "Village",
+  "x": 3138,
+  "z": 7891
+ },
+ {
+  "n": "Kozlovka",
+  "t": "Village",
+  "x": 4402,
+  "z": 4736
+ },
+ {
+  "n": "Karmanovka",
+  "t": "Village",
+  "x": 12701,
+  "z": 14691
+ },
+ {
+  "n": "Balota",
+  "t": "Village",
+  "x": 4528,
+  "z": 2465
+ },
+ {
+  "n": "Komarovo",
+  "t": "Village",
+  "x": 3702,
+  "z": 2440
+ },
+ {
+  "n": "Kamenka",
+  "t": "Village",
+  "x": 1981,
+  "z": 2207
+ },
+ {
+  "n": "Myshkino",
+  "t": "Village",
+  "x": 2048,
+  "z": 7258
+ },
+ {
+  "n": "Pavlovo",
+  "t": "Village",
+  "x": 1694,
+  "z": 3859
+ },
+ {
+  "n": "Lopatino",
+  "t": "Village",
+  "x": 2801,
+  "z": 10029
+ },
+ {
+  "n": "Vyshnoye",
+  "t": "Village",
+  "x": 6629,
+  "z": 6051
+ },
+ {
+  "n": "Prigorodki",
+  "t": "Village",
+  "x": 7760,
+  "z": 3336
+ },
+ {
+  "n": "Drozhino",
+  "t": "Village",
+  "x": 3374,
+  "z": 4861
+ },
+ {
+  "n": "Sosnovka",
+  "t": "Village",
+  "x": 2556,
+  "z": 6307
+ },
+ {
+  "n": "Nizhneye",
+  "t": "Village",
+  "x": 12825,
+  "z": 8098
+ },
+ {
+  "n": "Pulkovo",
+  "t": "Village",
+  "x": 5015,
+  "z": 5607
+ },
+ {
+  "n": "Berezhki",
+  "t": "Village",
+  "x": 15020,
+  "z": 13905
+ },
+ {
+  "n": "Turovo",
+  "t": "Village",
+  "x": 13630,
+  "z": 14146
+ },
+ {
+  "n": "Belaya Polyana",
+  "t": "Village",
+  "x": 14166,
+  "z": 14968
+ },
+ {
+  "n": "Dobroye",
+  "t": "Village",
+  "x": 12996,
+  "z": 15066
+ },
+ {
+  "n": "Nagornoye",
+  "t": "Village",
+  "x": 9286,
+  "z": 14677
+ },
+ {
+  "n": "Svergino",
+  "t": "Village",
+  "x": 9494,
+  "z": 13875
+ },
+ {
+  "n": "Ratnoye",
+  "t": "Village",
+  "x": 6196,
+  "z": 12762
+ },
+ {
+  "n": "Kamensk",
+  "t": "Village",
+  "x": 6749,
+  "z": 14430
+ },
+ {
+  "n": "Krasnoye",
+  "t": "Village",
+  "x": 6411,
+  "z": 15030
+ },
+ {
+  "n": "Stary Yar",
+  "t": "Village",
+  "x": 4988,
+  "z": 14993
+ },
+ {
+  "n": "Polesovo",
+  "t": "Village",
+  "x": 5956,
+  "z": 13558
+ },
+ {
+  "n": "Tisy",
+  "t": "Village",
+  "x": 3442,
+  "z": 14800
+ },
+ {
+  "n": "Topolniki",
+  "t": "Village",
+  "x": 2914,
+  "z": 12366
+ },
+ {
+  "n": "Zaprudnoye",
+  "t": "Village",
+  "x": 5214,
+  "z": 12792
+ },
+ {
+  "n": "Sinystok",
+  "t": "Village",
+  "x": 1538,
+  "z": 11905
+ },
+ {
+  "n": "Vavilovo",
+  "t": "Village",
+  "x": 2263,
+  "z": 11103
+ },
+ {
+  "n": "Kumyrna",
+  "t": "Village",
+  "x": 8300,
+  "z": 6054
+ },
+ {
+  "n": "Kalinovka",
+  "t": "Village",
+  "x": 7448,
+  "z": 13406
+ },
+ {
+  "n": "Bogatyrka",
+  "t": "Village",
+  "x": 1454,
+  "z": 8871
+ },
+ {
+  "n": "Svyatoy Roman Ski Resort",
+  "t": "Local",
+  "x": 638,
+  "z": 11667
+ },
+ {
+  "n": "SKVSCh Biathlon Arena",
+  "t": "Local",
+  "x": 357,
+  "z": 11142
+ },
+ {
+  "n": "Zvir",
+  "t": "Village",
+  "x": 577,
+  "z": 5317
+ },
+ {
+  "n": "Zabolotye",
+  "t": "Village",
+  "x": 1257,
+  "z": 9993
+ },
+ {
+  "n": "Galkino",
+  "t": "Local",
+  "x": 1103,
+  "z": 8798
+ },
+ {
+  "n": "Arsenovo",
+  "t": "Camp",
+  "x": 8510,
+  "z": 13919
+ },
+ {
+  "n": "Stroytel",
+  "t": "Camp",
+  "x": 7018,
+  "z": 4365
+ },
+ {
+  "n": "Romashka",
+  "t": "Camp",
+  "x": 8178,
+  "z": 10980
+ },
+ {
+  "n": "Kometa",
+  "t": "Camp",
+  "x": 10272,
+  "z": 3558
+ },
+ {
+  "n": "Druzhba",
+  "t": "Camp",
+  "x": 11437,
+  "z": 10695
+ },
+ {
+  "n": "Nadezhda",
+  "t": "Camp",
+  "x": 7280,
+  "z": 7014
+ },
+ {
+  "n": "Youth Pioneer",
+  "t": "Camp",
+  "x": 11156,
+  "z": 7074
+ },
+ {
+  "n": "Proud Chernarus",
+  "t": "Camp",
+  "x": 3200,
+  "z": 6175
+ },
+ {
+  "n": "Shkolnik",
+  "t": "Camp",
+  "x": 14857,
+  "z": 14571
+ },
+ {
+  "n": "Pobeda",
+  "t": "Camp",
+  "x": 3703,
+  "z": 14876
+ },
+ {
+  "n": "Metalurg",
+  "t": "Camp",
+  "x": 1035,
+  "z": 6677
+ },
+ {
+  "n": "Zelenayagora",
+  "t": "Hill",
+  "x": 3767,
+  "z": 6011
+ },
+ {
+  "n": "Dichina",
+  "t": "Local",
+  "x": 4618,
+  "z": 7821
+ },
+ {
+  "n": "Novylug",
+  "t": "Local",
+  "x": 9251,
+  "z": 11360
+ },
+ {
+  "n": "Staryeluga",
+  "t": "Local",
+  "x": 6919,
+  "z": 8995
+ },
+ {
+  "n": "Vysota",
+  "t": "Hill",
+  "x": 6592,
+  "z": 3400
+ },
+ {
+  "n": "Kopyto",
+  "t": "Hill",
+  "x": 7871,
+  "z": 3869
+ },
+ {
+  "n": "Grubyeskaly",
+  "t": "Local",
+  "x": 13115,
+  "z": 11900
+ },
+ {
+  "n": "Chernyles",
+  "t": "Local",
+  "x": 9031,
+  "z": 7803
+ },
+ {
+  "n": "Altar",
+  "t": "Hill",
+  "x": 8143,
+  "z": 9160
+ },
+ {
+  "n": "Radio Zenit",
+  "t": "Local",
+  "x": 8080,
+  "z": 9342
+ },
+ {
+  "n": "Pik Kozlova",
+  "t": "Hill",
+  "x": 8850,
+  "z": 2881
+ },
+ {
+  "n": "Pustoykhrebet",
+  "t": "Local",
+  "x": 10890,
+  "z": 5665
+ },
+ {
+  "n": "Bashnya",
+  "t": "Hill",
+  "x": 4178,
+  "z": 11771
+ },
+ {
+  "n": "Veresnik",
+  "t": "Hill",
+  "x": 4440,
+  "z": 8071
+ },
+ {
+  "n": "Kurgan",
+  "t": "Hill",
+  "x": 3369,
+  "z": 5297
+ },
+ {
+  "n": "Kustryk",
+  "t": "Hill",
+  "x": 4913,
+  "z": 5063
+ },
+ {
+  "n": "Vetryanayagora",
+  "t": "Hill",
+  "x": 3893,
+  "z": 4201
+ },
+ {
+  "n": "Kalmyk",
+  "t": "Hill",
+  "x": 6904,
+  "z": 4920
+ },
+ {
+  "n": "Pop Ivan",
+  "t": "Hill",
+  "x": 6420,
+  "z": 6571
+ },
+ {
+  "n": "Erbenka",
+  "t": "Hill",
+  "x": 2843,
+  "z": 4015
+ },
+ {
+  "n": "Lesnoykhrebet",
+  "t": "Local",
+  "x": 8123,
+  "z": 7816
+ },
+ {
+  "n": "Vysokiykamen",
+  "t": "Hill",
+  "x": 8940,
+  "z": 4381
+ },
+ {
+  "n": "Dobry",
+  "t": "Hill",
+  "x": 10553,
+  "z": 3061
+ },
+ {
+  "n": "Baranchik",
+  "t": "Hill",
+  "x": 10153,
+  "z": 6209
+ },
+ {
+  "n": "Malinovka",
+  "t": "Hill",
+  "x": 10898,
+  "z": 7576
+ },
+ {
+  "n": "Dubina",
+  "t": "Hill",
+  "x": 11108,
+  "z": 8475
+ },
+ {
+  "n": "Klen",
+  "t": "Hill",
+  "x": 11474,
+  "z": 11315
+ },
+ {
+  "n": "Chernayagora",
+  "t": "Hill",
+  "x": 10281,
+  "z": 12054
+ },
+ {
+  "n": "Zolotar",
+  "t": "Ruin",
+  "x": 10179,
+  "z": 11998
+ },
+ {
+  "n": "Ostry",
+  "t": "Hill",
+  "x": 10793,
+  "z": 12830
+ },
+ {
+  "n": "Olsha",
+  "t": "Hill",
+  "x": 12976,
+  "z": 12775
+ },
+ {
+  "n": "Tikhiyzaliv",
+  "t": "Marine",
+  "x": 1221,
+  "z": 2112
+ },
+ {
+  "n": "Mutnyizaliv",
+  "t": "Marine",
+  "x": 5735,
+  "z": 1919
+ },
+ {
+  "n": "Chernyzaliv",
+  "t": "Marine",
+  "x": 7599,
+  "z": 2487
+ },
+ {
+  "n": "Zelenyzaliv",
+  "t": "Marine",
+  "x": 11227,
+  "z": 2990
+ },
+ {
+  "n": "Skalistyproliv",
+  "t": "Marine",
+  "x": 13386,
+  "z": 3614
+ },
+ {
+  "n": "Nizhniyzaliv",
+  "t": "Marine",
+  "x": 12989,
+  "z": 8516
+ },
+ {
+  "n": "Zaliv Guba",
+  "t": "Marine",
+  "x": 14328,
+  "z": 13137
+ },
+ {
+  "n": "Rify",
+  "t": "Local",
+  "x": 13932,
+  "z": 11289
+ },
+ {
+  "n": "Ivovoyeozero",
+  "t": "Marine",
+  "x": 13248,
+  "z": 11572
+ },
+ {
+  "n": "Chernoyeozero",
+  "t": "Marine",
+  "x": 13381,
+  "z": 12002
+ },
+ {
+  "n": "Plotina Topolka",
+  "t": "Marine",
+  "x": 10231,
+  "z": 3691
+ },
+ {
+  "n": "Plotina Pobeda",
+  "t": "Marine",
+  "x": 9928,
+  "z": 13875
+ },
+ {
+  "n": "Plotina Tishina",
+  "t": "Marine",
+  "x": 1151,
+  "z": 6432
+ },
+ {
+  "n": "Ozerko",
+  "t": "Marine",
+  "x": 6778,
+  "z": 4492
+ },
+ {
+  "n": "Prud",
+  "t": "Marine",
+  "x": 6611,
+  "z": 9309
+ },
+ {
+  "n": "Chortovzamok",
+  "t": "Ruin",
+  "x": 6883,
+  "z": 11501
+ },
+ {
+  "n": "Zub",
+  "t": "Ruin",
+  "x": 6574,
+  "z": 5574
+ },
+ {
+  "n": "Rog",
+  "t": "Ruin",
+  "x": 11267,
+  "z": 4293
+ },
+ {
+  "n": "Grozovypereval",
+  "t": "Local",
+  "x": 3318,
+  "z": 15251
+ },
+ {
+  "n": "Sosnovypereval",
+  "t": "Local",
+  "x": 2687,
+  "z": 6590
+ },
+ {
+  "n": "Pereval Oreshka",
+  "t": "Local",
+  "x": 9822,
+  "z": 6089
+ },
+ {
+  "n": "Turovskiypereval",
+  "t": "Local",
+  "x": 14674,
+  "z": 14089
+ },
+ {
+  "n": "Tridoliny",
+  "t": "Local",
+  "x": 12764,
+  "z": 5412
+ },
+ {
+  "n": "Grozovyedoly",
+  "t": "Local",
+  "x": 10404,
+  "z": 14793
+ },
+ {
+  "n": "Klyuch",
+  "t": "Ruin",
+  "x": 9283,
+  "z": 13477
+ },
+ {
+  "n": "Lysayagora",
+  "t": "Hill",
+  "x": 6722,
+  "z": 14050
+ },
+ {
+  "n": "Glubokoyeozero",
+  "t": "Marine",
+  "x": 1693,
+  "z": 14822
+ },
+ {
+  "n": "Skalka",
+  "t": "Local",
+  "x": 5758,
+  "z": 14486
+ },
+ {
+  "n": "Vidy",
+  "t": "Local",
+  "x": 785,
+  "z": 14399
+ },
+ {
+  "n": "Tumannyverkh",
+  "t": "Hill",
+  "x": 331,
+  "z": 12983
+ },
+ {
+  "n": "Adamovka",
+  "t": "Local",
+  "x": 5341,
+  "z": 11380
+ },
+ {
+  "n": "Shishok",
+  "t": "Hill",
+  "x": 3559,
+  "z": 9422
+ },
+ {
+  "n": "Skalisty",
+  "t": "Village",
+  "x": 13715,
+  "z": 3119
+ },
+ {
+  "n": "Storozh",
+  "t": "Ruin",
+  "x": 2817,
+  "z": 1278
+ },
+ {
+  "n": "Mys Golova",
+  "t": "Local",
+  "x": 8286,
+  "z": 2406
+ },
+ {
+  "n": "Drakon",
+  "t": "Local",
+  "x": 11191,
+  "z": 2443
+ },
+ {
+  "n": "Otmel",
+  "t": "Local",
+  "x": 11581,
+  "z": 3213
+ },
+ {
+  "n": "Mys Krutoy",
+  "t": "Local",
+  "x": 13578,
+  "z": 3977
+ },
+ {
+  "n": "Tokarnya",
+  "t": "Hill",
+  "x": 8890,
+  "z": 5673
+ },
+ {
+  "n": "Ostrog",
+  "t": "Hill",
+  "x": 2656,
+  "z": 2265
+ },
+ {
+  "n": "Maryanka",
+  "t": "Local",
+  "x": 2789,
+  "z": 3386
+ },
+ {
+  "n": "Polonina",
+  "t": "Local",
+  "x": 1004,
+  "z": 4243
+ },
+ {
+  "n": "Kalinka",
+  "t": "Local",
+  "x": 3346,
+  "z": 11292
+ },
+ {
+  "n": "Kikimora",
+  "t": "Hill",
+  "x": 1812,
+  "z": 6200
+ },
+ {
+  "n": "Bolshoy Kotel",
+  "t": "Hill",
+  "x": 715,
+  "z": 6520
+ },
+ {
+  "n": "Simurg",
+  "t": "Hill",
+  "x": 134,
+  "z": 7570
+ },
+ {
+  "n": "Volchiypik",
+  "t": "Hill",
+  "x": 320,
+  "z": 2719
+ },
+ {
+  "n": "Krona",
+  "t": "Ruin",
+  "x": 1493,
+  "z": 9270
+ },
+ {
+  "n": "Tri Kresta",
+  "t": "Local",
+  "x": 301,
+  "z": 9478
+ },
+ {
+  "n": "Rostoki",
+  "t": "Local",
+  "x": 744,
+  "z": 8648
+ },
+ {
+  "n": "Orlye Ozero",
+  "t": "Marine",
+  "x": 597,
+  "z": 5990
+ },
+ {
+  "n": "Makosh",
+  "t": "Local",
+  "x": 7850,
+  "z": 6480
+ },
+ {
+  "n": "Klenovyipereval",
+  "t": "Local",
+  "x": 10863,
+  "z": 11586
+ },
+ {
+  "n": "Zmeinykhrebet",
+  "t": "Local",
+  "x": 11446,
+  "z": 13607
+ },
+ {
+  "n": "Sokol",
+  "t": "Hill",
+  "x": 12001,
+  "z": 14813
+ },
+ {
+  "n": "Krutyeskaly",
+  "t": "Local",
+  "x": 14881,
+  "z": 13672
+ },
+ {
+  "n": "Bogat",
+  "t": "Local",
+  "x": 7058,
+  "z": 12024
+ },
+ {
+  "n": "Dubnik",
+  "t": "Local",
+  "x": 3298,
+  "z": 10331
+ },
+ {
+  "n": "Viselitsa",
+  "t": "Hill",
+  "x": 12722,
+  "z": 7504
+ },
+ {
+  "n": "Dazhbog",
+  "t": "Hill",
+  "x": 6581,
+  "z": 8590
+ },
+ {
+  "n": "Verbnik",
+  "t": "Marine",
+  "x": 4415,
+  "z": 9103
+ },
+ {
+  "n": "Medvezhilugi",
+  "t": "Local",
+  "x": 9641,
+  "z": 13236
+ },
+ {
+  "n": "Voron",
+  "t": "Ruin",
+  "x": 13518,
+  "z": 3311
+ },
+ {
+  "n": "Gnomovzamok",
+  "t": "Ruin",
+  "x": 7447,
+  "z": 9097
+ },
+ {
+  "n": "Glaza",
+  "t": "Marine",
+  "x": 7383,
+  "z": 9320
+ },
+ {
+  "n": "Karer Krasnaya Zarya",
+  "t": "Local",
+  "x": 8565,
+  "z": 13419
+ },
+ {
+  "n": "Matveyevo",
+  "t": "Local",
+  "x": 4281,
+  "z": 7380
+ },
+ {
+  "n": "Kotka",
+  "t": "Local",
+  "x": 5874,
+  "z": 6883
+ },
+ {
+  "n": "Chernyeskaly",
+  "t": "Local",
+  "x": 3933,
+  "z": 14599
+ },
+ {
+  "n": "Svyatoy Roman",
+  "t": "Hill",
+  "x": 85,
+  "z": 11901
+ },
+ {
+  "n": "Koman",
+  "t": "Hill",
+  "x": 1661,
+  "z": 7416
+ },
+ {
+  "n": "Mayak",
+  "t": "Hill",
+  "x": 12324,
+  "z": 4553
+ },
+ {
+  "n": "MB VMC",
+  "t": "Local",
+  "x": 4497,
+  "z": 8291
+ },
+ {
+  "n": "MB Tisy",
+  "t": "Local",
+  "x": 1570,
+  "z": 14069
+ },
+ {
+  "n": "MB Kamensk",
+  "t": "Local",
+  "x": 7839,
+  "z": 14705
+ },
+ {
+  "n": "MB Zeleno",
+  "t": "Local",
+  "x": 2410,
+  "z": 5134
+ },
+ {
+  "n": "MB Pavlovo",
+  "t": "Local",
+  "x": 2016,
+  "z": 3408
+ },
+ {
+  "n": "AF Balota",
+  "t": "Local",
+  "x": 5082,
+  "z": 2376
+ },
+ {
+  "n": "AF Krasno",
+  "t": "Local",
+  "x": 12101,
+  "z": 12574
+ },
+ {
+  "n": "AF Vybor",
+  "t": "Local",
+  "x": 4428,
+  "z": 10179
+ },
+ {
+  "n": "Elektro",
+  "t": "RailroadStation",
+  "x": 10310,
+  "z": 2092
+ },
+ {
+  "n": "Prigorodki",
+  "t": "RailroadStation",
+  "x": 8056,
+  "z": 3265
+ },
+ {
+  "n": "Cherno",
+  "t": "RailroadStation",
+  "x": 6541,
+  "z": 2639
+ },
+ {
+  "n": "Balota",
+  "t": "RailroadStation",
+  "x": 4399,
+  "z": 2309
+ },
+ {
+  "n": "Komarovo",
+  "t": "RailroadStation",
+  "x": 3671,
+  "z": 2398
+ },
+ {
+  "n": "Kamenka",
+  "t": "RailroadStation",
+  "x": 1878,
+  "z": 2169
+ },
+ {
+  "n": "Zeleno",
+  "t": "RailroadStation",
+  "x": 2485,
+  "z": 5215
+ },
+ {
+  "n": "Vavilovo",
+  "t": "RailroadStation",
+  "x": 1992,
+  "z": 11289
+ },
+ {
+  "n": "Novaya",
+  "t": "RailroadStation",
+  "x": 3534,
+  "z": 12537
+ },
+ {
+  "n": "Severograd",
+  "t": "RailroadStation",
+  "x": 7847,
+  "z": 12401
+ },
+ {
+  "n": "Novo",
+  "t": "RailroadStation",
+  "x": 11611,
+  "z": 14134
+ },
+ {
+  "n": "Svetlo",
+  "t": "RailroadStation",
+  "x": 13970,
+  "z": 13486
+ },
+ {
+  "n": "Berezino",
+  "t": "RailroadStation",
+  "x": 12990,
+  "z": 10201
+ },
+ {
+  "n": "Solnich",
+  "t": "RailroadStation",
+  "x": 13146,
+  "z": 7094
+ },
+ {
+  "n": "Solnich2",
+  "t": "RailroadStation",
+  "x": 13356,
+  "z": 6154
+ },
+ {
+  "n": "Kamyshovo",
+  "t": "RailroadStation",
+  "x": 11971,
+  "z": 3549
+ },
+ {
+  "n": "Dobroye",
+  "t": "RailroadStation",
+  "x": 12861,
+  "z": 15050
+ },
+ {
+  "n": "Novaya",
+  "t": "LocalOffice",
+  "x": 3469,
+  "z": 13135
+ },
+ {
+  "n": "Vybor",
+  "t": "LocalOffice",
+  "x": 3858,
+  "z": 8946
+ },
+ {
+  "n": "Sinys",
+  "t": "LocalOffice",
+  "x": 1439,
+  "z": 12011
+ },
+ {
+  "n": "Vavil",
+  "t": "LocalOffice",
+  "x": 2221,
+  "z": 11076
+ },
+ {
+  "n": "Lopat",
+  "t": "LocalOffice",
+  "x": 2721,
+  "z": 9978
+ },
+ {
+  "n": "Pustosh",
+  "t": "LocalOffice",
+  "x": 3051,
+  "z": 7805
+ },
+ {
+  "n": "Pogorev",
+  "t": "LocalOffice",
+  "x": 4481,
+  "z": 6462
+ },
+ {
+  "n": "Kabanin",
+  "t": "LocalOffice",
+  "x": 5382,
+  "z": 8589
+ },
+ {
+  "n": "Stary",
+  "t": "LocalOffice",
+  "x": 6056,
+  "z": 7715
+ },
+ {
+  "n": "Novy",
+  "t": "LocalOffice",
+  "x": 7167,
+  "z": 7526
+ },
+ {
+  "n": "Grishino",
+  "t": "LocalOffice",
+  "x": 5983,
+  "z": 10305
+ },
+ {
+  "n": "Severo",
+  "t": "LocalOffice",
+  "x": 7986,
+  "z": 12732
+ },
+ {
+  "n": "Gorka",
+  "t": "LocalOffice",
+  "x": 9503,
+  "z": 8805
+ },
+ {
+  "n": "Mogi",
+  "t": "LocalOffice",
+  "x": 7562,
+  "z": 5149
+ },
+ {
+  "n": "Nadez",
+  "t": "LocalOffice",
+  "x": 5906,
+  "z": 4844
+ },
+ {
+  "n": "Cherno",
+  "t": "LocalOffice",
+  "x": 6607,
+  "z": 2418
+ },
+ {
+  "n": "Kozlov",
+  "t": "LocalOffice",
+  "x": 4394,
+  "z": 4629
+ },
+ {
+  "n": "Komar",
+  "t": "LocalOffice",
+  "x": 3676,
+  "z": 2501
+ },
+ {
+  "n": "Pavlovo",
+  "t": "LocalOffice",
+  "x": 1655,
+  "z": 3851
+ },
+ {
+  "n": "Zeleno",
+  "t": "LocalOffice",
+  "x": 2854,
+  "z": 5282
+ },
+ {
+  "n": "Elektro",
+  "t": "LocalOffice",
+  "x": 10212,
+  "z": 2295
+ },
+ {
+  "n": "Kamys",
+  "t": "LocalOffice",
+  "x": 12155,
+  "z": 3514
+ },
+ {
+  "n": "Staroye",
+  "t": "LocalOffice",
+  "x": 10106,
+  "z": 5457
+ },
+ {
+  "n": "Dolina",
+  "t": "LocalOffice",
+  "x": 11217,
+  "z": 6564
+ },
+ {
+  "n": "Solnich",
+  "t": "LocalOffice",
+  "x": 13383,
+  "z": 6225
+ },
+ {
+  "n": "Polana",
+  "t": "LocalOffice",
+  "x": 10676,
+  "z": 7989
+ },
+ {
+  "n": "Berezino",
+  "t": "LocalOffice",
+  "x": 12272,
+  "z": 9474
+ },
+ {
+  "n": "Krasno",
+  "t": "LocalOffice",
+  "x": 11257,
+  "z": 12211
+ },
+ {
+  "n": "Svetlo",
+  "t": "LocalOffice",
+  "x": 14013,
+  "z": 13335
+ },
+ {
+  "n": "Cpol",
+  "t": "LocalOffice",
+  "x": 12110,
+  "z": 13779
+ },
+ {
+  "n": "Novo",
+  "t": "LocalOffice",
+  "x": 11564,
+  "z": 14742
+ },
+ {
+  "n": "1",
+  "t": "ViewPoint",
+  "x": 567,
+  "z": 6997
+ },
+ {
+  "n": "2",
+  "t": "ViewPoint",
+  "x": 687,
+  "z": 6874
+ },
+ {
+  "n": "3",
+  "t": "ViewPoint",
+  "x": 724,
+  "z": 6510
+ },
+ {
+  "n": "4",
+  "t": "ViewPoint",
+  "x": 298,
+  "z": 3460
+ },
+ {
+  "n": "5",
+  "t": "ViewPoint",
+  "x": 172,
+  "z": 3412
+ },
+ {
+  "n": "6",
+  "t": "ViewPoint",
+  "x": 258,
+  "z": 3283
+ },
+ {
+  "n": "7",
+  "t": "ViewPoint",
+  "x": 322,
+  "z": 2697
+ },
+ {
+  "n": "8",
+  "t": "ViewPoint",
+  "x": 1671,
+  "z": 2211
+ },
+ {
+  "n": "9",
+  "t": "ViewPoint",
+  "x": 2915,
+  "z": 3995
+ },
+ {
+  "n": "10",
+  "t": "ViewPoint",
+  "x": 3371,
+  "z": 4551
+ },
+ {
+  "n": "11",
+  "t": "ViewPoint",
+  "x": 414,
+  "z": 9574
+ },
+ {
+  "n": "12",
+  "t": "ViewPoint",
+  "x": 241,
+  "z": 11867
+ },
+ {
+  "n": "13",
+  "t": "ViewPoint",
+  "x": 1153,
+  "z": 12411
+ },
+ {
+  "n": "14",
+  "t": "ViewPoint",
+  "x": 2320,
+  "z": 13650
+ },
+ {
+  "n": "15",
+  "t": "ViewPoint",
+  "x": 4084,
+  "z": 14570
+ },
+ {
+  "n": "16",
+  "t": "ViewPoint",
+  "x": 4445,
+  "z": 15045
+ },
+ {
+  "n": "17",
+  "t": "ViewPoint",
+  "x": 4926,
+  "z": 14820
+ },
+ {
+  "n": "18",
+  "t": "ViewPoint",
+  "x": 5172,
+  "z": 14841
+ },
+ {
+  "n": "19",
+  "t": "ViewPoint",
+  "x": 5345,
+  "z": 14873
+ },
+ {
+  "n": "20",
+  "t": "ViewPoint",
+  "x": 5480,
+  "z": 14822
+ },
+ {
+  "n": "21",
+  "t": "ViewPoint",
+  "x": 5692,
+  "z": 14771
+ },
+ {
+  "n": "22",
+  "t": "ViewPoint",
+  "x": 5896,
+  "z": 14747
+ },
+ {
+  "n": "23",
+  "t": "ViewPoint",
+  "x": 6246,
+  "z": 14707
+ },
+ {
+  "n": "24",
+  "t": "ViewPoint",
+  "x": 6434,
+  "z": 14816
+ },
+ {
+  "n": "25",
+  "t": "ViewPoint",
+  "x": 6707,
+  "z": 13961
+ },
+ {
+  "n": "26",
+  "t": "ViewPoint",
+  "x": 6861,
+  "z": 14115
+ },
+ {
+  "n": "27",
+  "t": "ViewPoint",
+  "x": 8710,
+  "z": 14200
+ },
+ {
+  "n": "28",
+  "t": "ViewPoint",
+  "x": 10822,
+  "z": 14651
+ },
+ {
+  "n": "29",
+  "t": "ViewPoint",
+  "x": 11369,
+  "z": 15037
+ },
+ {
+  "n": "30",
+  "t": "ViewPoint",
+  "x": 13604,
+  "z": 14632
+ },
+ {
+  "n": "31",
+  "t": "ViewPoint",
+  "x": 13877,
+  "z": 14703
+ },
+ {
+  "n": "32",
+  "t": "ViewPoint",
+  "x": 14140,
+  "z": 15244
+ },
+ {
+  "n": "33",
+  "t": "ViewPoint",
+  "x": 13840,
+  "z": 13833
+ },
+ {
+  "n": "34",
+  "t": "ViewPoint",
+  "x": 14075,
+  "z": 13889
+ },
+ {
+  "n": "35",
+  "t": "ViewPoint",
+  "x": 14895,
+  "z": 13611
+ },
+ {
+  "n": "36",
+  "t": "ViewPoint",
+  "x": 14828,
+  "z": 13759
+ },
+ {
+  "n": "37",
+  "t": "ViewPoint",
+  "x": 11982,
+  "z": 13388
+ },
+ {
+  "n": "38",
+  "t": "ViewPoint",
+  "x": 11690,
+  "z": 13511
+ },
+ {
+  "n": "39",
+  "t": "ViewPoint",
+  "x": 11473,
+  "z": 13580
+ },
+ {
+  "n": "40",
+  "t": "ViewPoint",
+  "x": 11376,
+  "z": 13661
+ },
+ {
+  "n": "41",
+  "t": "ViewPoint",
+  "x": 13937,
+  "z": 11250
+ },
+ {
+  "n": "42",
+  "t": "ViewPoint",
+  "x": 11481,
+  "z": 8429
+ },
+ {
+  "n": "43",
+  "t": "ViewPoint",
+  "x": 11574,
+  "z": 7743
+ },
+ {
+  "n": "44",
+  "t": "ViewPoint",
+  "x": 12123,
+  "z": 6997
+ },
+ {
+  "n": "45",
+  "t": "ViewPoint",
+  "x": 12980,
+  "z": 5967
+ },
+ {
+  "n": "46",
+  "t": "ViewPoint",
+  "x": 12352,
+  "z": 4519
+ },
+ {
+  "n": "47",
+  "t": "ViewPoint",
+  "x": 12304,
+  "z": 3976
+ },
+ {
+  "n": "48",
+  "t": "ViewPoint",
+  "x": 10584,
+  "z": 2867
+ },
+ {
+  "n": "49",
+  "t": "ViewPoint",
+  "x": 8767,
+  "z": 2959
+ },
+ {
+  "n": "50",
+  "t": "ViewPoint",
+  "x": 8811,
+  "z": 2850
+ },
+ {
+  "n": "51",
+  "t": "ViewPoint",
+  "x": 8547,
+  "z": 3872
+ },
+ {
+  "n": "52",
+  "t": "ViewPoint",
+  "x": 9029,
+  "z": 4380
+ },
+ {
+  "n": "53",
+  "t": "ViewPoint",
+  "x": 10741,
+  "z": 4180
+ },
+ {
+  "n": "54",
+  "t": "ViewPoint",
+  "x": 6897,
+  "z": 11648
+ },
+ {
+  "n": "55",
+  "t": "ViewPoint",
+  "x": 5633,
+  "z": 6885
+ },
+ {
+  "n": "56",
+  "t": "ViewPoint",
+  "x": 1456,
+  "z": 9611
+ },
+ {
+  "n": "57",
+  "t": "ViewPoint",
+  "x": 1941,
+  "z": 6768
+ }
+]

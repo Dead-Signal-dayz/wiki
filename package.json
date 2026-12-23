@@ -1,0 +1,18 @@
+{
+  "name": "deadsignal-wiki",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Dead Signal Field Guide: fan wiki for the Dead Signal DayZ community server",
+  "scripts": {
+    "data": "node scripts/gen-data.mjs",
+    "build": "node scripts/build.mjs",
+    "preview": "node scripts/preview.mjs",
+    "test": "node scripts/test.mjs",
+    "shots": "node scripts/shots.mjs"
+  },
+  "devDependencies": {
+    "puppeteer-core": "^24.0.0",
+    "sharp": "^0.35.6"
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "pickaxeSwingSeconds": 6,
+  "sledgeSwingSeconds": 9,
+  "toolWearPerSwing": 1.5,
+  "bonusChance": 0.12,
+  "ironSwings": 6,
+  "copperSwings": 5,
+  "coalSwings": 8,
+  "respawnSeconds": 5400,
+  "smeltSeconds": 45,
+  "steelSeconds": 90,
+  "smeltsPerCoal": 3,
+  "smeltsPerFirewood": 1,
+  "anvilReachMeters": 2.5
+}
