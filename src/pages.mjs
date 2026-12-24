@@ -29,7 +29,7 @@ const card = (item) => {
   return `<figure class="icard">${ico(cls, label)}<figcaption>${esc(label)}</figcaption></figure>`
 }
 const strip = (items) => `<div class="istrip">${items.map(card).join('')}</div>`
-const RAR_EX = { 1: [['pipe', 'Pipe'], ['stoneknife', 'Stone knife'], ['matchbox', 'Matchbox']], 2: [['sneakers_white', 'White sneakers'], ['bomberjacket_blue', 'Blue bomber jacket'], ['canteen', 'Canteen']], 3: [['firstaidkit', 'First aid kit'], ['waterbottle', 'Water bottle'], ['battery9v', '9V battery']], 4: [['salinebag', 'Saline bag'], ['acogoptic', 'ACOG optic'], ['handcuffs', 'Handcuffs']], 5: [['platecarriervest', 'Plate carrier'], ['epinephrine', 'Epinephrine'], ['nvgoggles', 'Night vision goggles']], 6: [['sv98', 'SV-98 rifle'], ['m79', 'M79 launcher'], ['smershvest', 'Smersh vest']], 7: [['rpg7', 'RPG-7'], ['law', 'LAW launcher'], ['mrnewb_rfidcard_black', 'Black key card']], 8: [['chainmail_leggings', 'Chainmail leggings'], ['mrnewb_rfidcard_gold', 'Gold key card'], ['mrnewb_securecase_kappa', 'Secure case']] }
+const RAR_EX = { 1: [['pipe', 'Pipe'], ['stoneknife', 'Stone knife'], ['matchbox', 'Matchbox']], 2: [['sneakers_white', 'White sneakers'], ['bomberjacket_blue', 'Blue bomber jacket'], ['canteen', 'Canteen']], 3: [['firstaidkit', 'First aid kit'], ['waterbottle', 'Water bottle'], ['battery9v', '9V battery']], 4: [['salinebag', 'Saline bag'], ['acogoptic', 'ACOG optic'], ['handcuffs', 'Handcuffs']], 5: [['platecarriervest', 'Plate carrier'], ['epinephrine', 'Epinephrine'], ['nvgoggles', 'Night vision goggles']], 6: [['sv98', 'SV-98 rifle'], ['m79', 'M79 launcher'], ['smershvest', 'Smersh vest']], 7: [['rpg7', 'RPG-7'], ['law', 'LAW launcher'], ['mrnewb_rfidcard_black', 'Black keycard']], 8: [['mrnewb_rfidcard_gold', 'Gold keycard'], ['mrnewb_securecase_kappa', 'Kappa secure case']] }
 
 function ingText(r) {
   return r.i.map((x) => `${esc(nice(x.a[0]))}${x.q && x.q !== 'kept' ? ' ' + esc(x.q) : ''}${x.q === 'kept' ? ' (kept)' : ''}`).join(', ')
@@ -60,7 +60,7 @@ function breachSummary() {
 }
 
 const CHAIN = ['Green', 'Blue', 'Red', 'Black', 'Purple']
-const cardLi = (c) => { const k = 'mrnewb_rfidcard_' + c.name.toLowerCase(); return `<li>${imgMap[k] ? ico(k, c.name + ' key card', 52).replace('class="ico"', 'class="ico rfid-img"') : `<span class="rfid" style="--c:${c.c}" aria-hidden="true"></span>`}<b>${c.name}</b><small>${c.note}</small></li>` }
+const cardLi = (c) => { const k = 'mrnewb_rfidcard_' + c.name.toLowerCase(); return `<li>${imgMap[k] ? ico(k, c.name + ' keycard', 52).replace('class="ico"', 'class="ico rfid-img"') : `<span class="rfid" style="--c:${c.c}" aria-hidden="true"></span>`}<b>${c.name}</b><small>${c.note}</small></li>` }
 
 // ---------- pages ----------
 export const pages = []
@@ -73,16 +73,16 @@ const total = recipes.length
 add({
   slug: '',
   title: 'Home',
-  desc: 'Player-made field guide to the Dead Signal DayZ server: guides, every crafting recipe, raiding, key cards, King of the Hill and more.',
+  desc: 'Survivor guide to the Dead Signal DayZ server: guides, every crafting recipe, raiding, keycards, King of the Hill and more.',
   station: '',
   wide: true,
   body: `
 <section class="hero">
-  <img class="hero-art" src="@/img/art/hero.webp" srcset="@/img/art/hero-1000.webp 1000w, @/img/art/hero.webp 2000w" sizes="100vw" width="2000" height="1125" alt="A rusted radio mast on a dark hill sending green signal rings over a misty ruined valley." decoding="async" fetchpriority="high">
+  <img class="hero-art" src="@/img/art/hero.webp" srcset="@/img/art/hero-1000.webp 1000w, @/img/art/hero.webp 1920w" sizes="100vw" width="1920" height="1080" alt="A rusted radio mast on a grassy hill above a foggy valley with a ruined village, a chapel and power poles." decoding="async" fetchpriority="high">
   <div>
-    <h1>Dead Signal<em>field guide</em></h1>
+    <h1>Dead Signal<em>Survivor guide</em></h1>
     <p class="lede">Someone is still broadcasting. These are the notes we keep taped inside the radio: what to eat, what to build, which doors to blow and which to swipe.</p>
-    <p class="hero-log"><b>LOG</b> Made by players, for players.<br><b>LOG</b> ${total} recipes you can search by item name.<br><b>LOG</b> Server updates can change details. The Discord has the latest.</p>
+    <p class="hero-log">Made by players, for players.<br>${total} recipes you can search by item name.<br>Server updates can change details. The Discord has the latest.</p>
     <div class="btns"><a class="btn" href="@/getting-started/">Start here</a><a class="btn ghost" href="@/recipes/">Open the recipe bench</a></div>
   </div>
   <div class="tuner js-only" data-stations='${esc(JSON.stringify(homeStations)).replace(/'/g, '&#39;')}'>
@@ -99,7 +99,7 @@ add({
 </section>
 
 <section class="index">
-  <h2>Every transmission</h2>
+  <h2>All guides</h2>
   <ol class="log">
     {{LOG}}
   </ol>
@@ -109,8 +109,8 @@ add({
   <div class="a"><h2>Read these first</h2></div>
   <div class="b prose">
     <p><strong>Charges break doors, gates, hatches and windows.</strong> Walls, floors and roofs cannot be breached at all, so put your effort into the doors. See <a href="@/raiding/">Raiding</a>.</p>
-    <p><strong>Cards open doors.</strong> Fifteen colours. Green leads to Blue leads to Red, and on up to Purple. Thirty crates hide in buildings around the map and want a colour key. See <a href="@/keycards/">Key cards and vaults</a>.</p>
-    <p><strong>Search by name.</strong> Type "plank" into the recipe bench and it lists every recipe that eats planks.</p>
+    <p><strong>Cards open doors.</strong> 15 colored keycards, each opening its own keycard room. Five of them also form a chain, Green to Blue to Red to Black to Purple. Thirty crates hide in buildings around the map and want a color key. See <a href="@/keycards/">Keycard rooms</a>.</p>
+    <p><strong>Search by name.</strong> Type "plank" into the recipe bench and it lists every recipe that uses planks.</p>
     <div class="btns"><a class="btn" href="${SITE.discord}" rel="noopener">Join the Discord</a><a class="btn ghost" href="@/faq/">Read the FAQ</a></div>
   </div>
 </section>`,
@@ -126,13 +126,14 @@ add({
   station: 'start',
   body: `
 <h1>Getting started</h1>
-<p class="lede">You are alive, you have a little kit and the sky is quiet. This is the first hour in the order that usually works.</p>
+<p class="lede">You are alive, you have a little kit and the sky is quiet. Here is your first hour, in the order that usually works.</p>
 
 <h2>How to join</h2>
-<p>Connection details live in the ${discord}. The pinned messages there stay current, so this page does not repeat them.</p>
+<p>Join the ${discord} first. The pinned messages there have the current connection details, so this page does not copy them and risk going stale. Dead Signal is a PvPvE server: you fight other players and the computer-run threats at the same time, so expect company you did not invite.</p>
+<p>Once you are in, <a href="@/discord/">link your Discord account</a> so your roles follow you into the game.</p>
 
 <h2>What you start with</h2>
-<p>Every new survivor gets plain starter clothing and a little food. Some starting outfits are themed by job. You also carry an <strong>ID card</strong>, a licence-style card made for your character.</p>
+<p>Every new survivor gets plain starter clothing and a little food. Some starting outfits are themed by job. You also carry an <strong>ID card</strong>, a license-style card made for your character.</p>
 <p>The starter set keeps you warm. That is all it does.</p>
 ${strip(['Jeans_Blue', 'TShirt_Grey', 'Sneakers_Black', 'Apple'])}
 
@@ -140,16 +141,16 @@ ${strip(['Jeans_Blue', 'TShirt_Grey', 'Sneakers_Black', 'Apple'])}
 <ol class="steps">
   <li><div><strong>Check your pockets.</strong> Open the inventory and see what fits where. Vests and pouches are made to fit each other, so try swapping them.</div></li>
   <li><div><strong>Start the welcome quests.</strong> They begin on your first spawn. Quest givers stand around the map. Items marked BARTER are worth keeping for hand-ins.</div></li>
-  <li><div><strong>Find water and food.</strong> Search houses. Check the small search spots in a room, not only the floor. Cook what you find.</div></li>
-  <li><div><strong>Learn the colours.</strong> Items carry a coloured strip for rarity. Grey is junk, green is useful, blue and purple are worth a second look. See <a href="@/rarity/">Rarity tiers</a>.</div></li>
-  <li><div><strong>Visit a trader.</strong> Traders sit in safe zones. Sell loot, buy kit. See <a href="@/market/">Market</a>.</div></li>
+  <li><div><strong>Find water and food.</strong> Cook what you find.</div></li>
+  <li><div><strong>Learn the colors.</strong> Items carry a colored strip for rarity. Gray is junk, green is useful, blue and purple are worth a second look. See <a href="@/rarity/">Rarity tiers</a>.</div></li>
+  <li><div><strong>Visit a trader.</strong> Traders sit in safe zones, and the biggest hub is the market ship. Open the <a href="@/map/">map</a> and switch on the trader layer to find the stalls. Sell loot, buy kit. See <a href="@/market/">Market</a>.</div></li>
   <li><div><strong>Plan a base.</strong> Doors are the weak point of every base. Read <a href="@/raiding/">Raiding</a> before you pick a spot.</div></li>
 </ol>
 
 <h2>Safe zones</h2>
-<p>Trader hubs are safe zones. Nobody can plant a charge or breach a door inside one, so you can shop without watching your back. The hub on the ship is one of them. A helicopter ride runs between the Green Mountain traders and the rest of the map.</p>
+<p>Trader hubs are safe zones. Nobody can plant a charge or breach a door inside one, so you can shop without watching your back. The hub on the ship is one of them. Cars are sold only at Green Mountain and helicopters only at the Krasnostav airstrip. A helicopter ride runs between the Green Mountain traders and the rest of the map.</p>
 
-<h2>Odds and ends</h2>
+<h2>Good to know</h2>
 <ul>
   <li><strong>Restart warnings.</strong> A banner at the top of the screen counts down at 20, 15, 10 and 5 minutes, then every minute for the last five. Get somewhere safe.</li>
   <li><strong>Logging out in a fight.</strong> Logging out puts you to sleep and starts a countdown. Leaving mid-fight is not free.</li>
@@ -173,12 +174,11 @@ add({
 
 <h2>Where loot comes from</h2>
 <dl class="facts">
-  <dt>House search spots</dt><dd>Points inside buildings that you search by hand. Cheap, common, fairly safe.</dd>
   <dt>Loot boxes</dt><dd>Boxes and cases in four tiers. Higher tier, better contents. Metal cases hold guns more often.</dd>
   <dt>Gun cases</dt><dd>Pistol, rifle and shotgun cases. Hold the key to open. Gun case keys turn up as loot.</dd>
   <dt>Buried barrels</dt><dd>Hundreds are buried across the map. Dig one up with a shovel. They hold less than a box, but nobody is watching them.</dd>
   <dt>Crash wrecks</dt><dd>Helicopter wreck sites with locked crates. A Military key opens them.</dd>
-  <dt>Keyed crates</dt><dd>Police, Civilian, Hunter, Military and Fishing crates each want their own key, and the key is used up. Colour key crates sit inside buildings, two per colour. More in <a href="@/keycards/">Key cards and vaults</a>.</dd>
+  <dt>Keyed crates</dt><dd>Police, Civilian, Hunter, Military and Fishing crates each want their own key, and the key is used up. Color key crates sit inside buildings, two per color. More in <a href="@/keycards/">Keycard rooms</a>.</dd>
   <dt>Airdrops</dt><dd>Military drops arrive on a timer. They are loud, and others will come for them.</dd>
 </dl>
 
@@ -203,6 +203,9 @@ ${strip(['Hatchet', 'Hacksaw', 'Shovel', 'Crowbar', ['SledgeHammer', 'Sledgehamm
 </ul>
 <p>Every piece has a recipe in the bench under <strong>Build part</strong>. Try searching "door".</p>
 
+<h2>Weapons</h2>
+<p>The server carries more than 200 different guns, and over 470 once every finish and camo is counted, plus about 40 melee weapons. Most come from loot, crates and keycard rooms, and traders buy any you do not need.</p>
+
 <h2>Gear</h2>
 ${strip([['PlateCarrierVest', 'Plate carrier'], ['AliceBag_Green', 'Alice backpack'], ['MountainBag_Green', 'Mountain backpack'], ['HuntingBag', 'Hunting backpack']])}
 <p>Vests, rigs and fifteen kinds of pouch are made to fit each other. Most pairings attach. A few are refused on purpose, so a small vest cannot carry a huge pouch.</p>`,
@@ -222,7 +225,7 @@ add({
 <h2>How to respawn</h2>
 <p>When you die, the screen shows "You are dead" and the respawn menu opens by itself a moment later. Pick <strong>Respawn</strong>, choose where to start, and you are back as a new survivor. If the menu does not appear, press Esc.</p>
 <h2>Getting your gear back</h2>
-<p>Your belongings go into a <strong>body bag</strong> where you fell. Go back for it. Anyone can search it, so move fast, or bring a friend to cover you. If someone else has already taken it, it is gone.</p>
+<p>Your belongings go into a <strong>body bag</strong> where you fell. Go back for it. Anyone can search it, so move fast, or bring a friend to cover you. If someone else has already taken it, it is gone. A body bag is too heavy for any inventory, so you carry it in your hands.</p>
 <h2>Waiting to respawn</h2>
 <p>There is a short wait before you can respawn again. Use it to plan your run back.</p>`,
 })
@@ -261,7 +264,7 @@ add({
     <p class="more-btn"><button class="btn ghost" type="button" id="more" hidden>Show more</button></p>
     <dialog id="imgdlg" aria-labelledby="imgdlg-name"><img alt="Item picture" loading="lazy" width="512" height="512"><p id="imgdlg-name"></p><form method="dialog"><button>Close</button></form></dialog>
     <noscript><p class="note">The recipe bench needs JavaScript. Ask on the Discord if you cannot use it.</p></noscript>
-    ${note('How to read a row', `<p>The big name is the item. The small grey code under it is the exact name the game uses, which you need for admin commands or a bug report. Press <strong>copy</strong> to grab it.</p><p><strong>x3</strong> means three are used up. <strong>kept</strong> means the item stays with you, and may lose some durability. When an ingredient has alternatives, the first is shown and the others follow after "or".</p>`)}
+    ${note('How to read a row', `<p>The big name is the item. The small gray code under it is the exact name the game uses, which you need for admin commands or a bug report. Press <strong>copy</strong> to grab it.</p><p><strong>x3</strong> means three are used up. <strong>kept</strong> means the item stays with you, and may lose some durability. When an ingredient has alternatives, the first is shown and the others follow after "or".</p>`)}
   </div>
 </div>`,
 })
@@ -317,7 +320,7 @@ ${table(['Piece', 'Raid charge works?'], [
   ['Large wall doors, gates and floor hatches', 'Yes'],
   ['Walls, floors, roofs, stairs, pillars, ramps', 'No'],
   ['Safes and locks', 'No'],
-  ['Vault doors', 'No'],
+  ['Keycard room doors', 'No'],
 ])}
 <p>On a piece that cannot be breached you do not even get the plant option. Blow the door and walk in. Everything else stays standing.</p>
 
@@ -365,66 +368,58 @@ ${strip([['MrNewb_RaidAlarmKit', 'Raid alarm kit']])}
 // KEYCARDS
 add({
   slug: 'keycards',
-  title: 'Key cards and vaults',
-  nav: 'Key cards and vaults',
+  title: 'Keycard rooms',
+  nav: 'Keycard rooms',
   fq: '98.0',
-  desc: 'Key card colours, the Green to Purple chain, key crates, vault doors and keyed crates on Dead Signal.',
+  desc: 'Keycard colors, the Green to Purple chain, key crates, keycard room doors and keyed crates on Dead Signal.',
   station: 'vaults',
   body: `
-<h1>Key cards and vaults</h1>
-<p class="lede">Fifteen colours. Each card opens its own crate, all fifteen colours have a vault door, and five of them lead on to the next.</p>
+<h1>Keycard rooms</h1>
+<p class="lede">15 colored keycards. Each one opens its own matching keycard room and its own crate, and five of the colors also lead on to the next.</p>
 
 <h2>The cards</h2>
 <p>Start with Green. These five lead on to each other.</p>
 <ul class="cards">${CARDS.filter((c) => CHAIN.includes(c.name)).map(cardLi).join('')}</ul>
-<p>The other ten stand alone. Each guards a different kind of loot.</p>
+<p>The other ten each open their own keycard room too, with a different kind of loot behind each.</p>
 <ul class="cardlist">${CARDS.filter((c) => !CHAIN.includes(c.name)).map(cardLi).join('')}</ul>
 
 <h2>The chain</h2>
 <div class="chain" role="img" aria-label="Green leads to Blue, Blue to Red, Red to Black, Black to Purple">
   ${['Green:#22c55e', 'Blue:#3b82f6', 'Red:#ef4444', 'Black:#71717a', 'Purple:#a855f7'].map((x, i, a) => `<span class="chip" style="--c:${x.split(':')[1]}"><i></i>${x.split(':')[0]}</span>${i < a.length - 1 ? '<span class="arrow">&rarr;</span>' : ''}`).join('')}
 </div>
-<p>Open a Green crate or vault and one Blue card is inside. Open Blue, find Red. Red gives Black. Black gives Purple. Purple ends the chain. The other colours do not feed it.</p>
+<p>Open a Green crate or keycard room and a Blue card is inside. Blue gives Red, Red gives Black and Black gives Purple. Purple ends the chain. The other ten colors do not feed it.</p>
 
 <h2>Key crates</h2>
 ${strip([['MrNewb_KeyCrate_Green', 'Green key crate'], ['MrNewb_KeyCrate_Blue', 'Blue key crate'], ['MrNewb_KeyCrate_Red', 'Red key crate'], ['MrNewb_KeyCrate_Black', 'Black key crate'], ['MrNewb_KeyCrate_Purple', 'Purple key crate']])}
-<p>There are thirty colour key crates, two per colour, tucked inside buildings across the map and never close together. Each opens with its matching card or colour key and refuses everything else. Colour keys turn up as rare loot in other crates and house boxes, so a crate you cannot open yet is worth remembering. The Black crate takes about 30 seconds to open.</p>
+<p>There are thirty color key crates, two per color, tucked inside buildings across the map and never close together. Each opens with its matching card or color key and refuses everything else. Color keys turn up as rare loot in other crates and house boxes, so a crate you cannot open yet is worth remembering. The Black crate takes about 30 seconds to open.</p>
 
-<h2>Vault doors</h2>
-<p>Swipe the right card and the door opens. After a while it shuts again, the chest empties and refills for the next group.</p>
+<h2>Keycard room doors</h2>
+<p>Swipe the right card and the door opens. After a while it shuts again, and the chest empties and refills for the next group.</p>
 ${table(['Step', 'What happens'], [
   ['Swipe', 'The right card opens the door. The card is used up.'],
-  ['Wrong card', 'Denied. The card stays with you. Every colour, White included, opens only its own door.'],
+  ['Wrong card', 'Denied. The card stays with you. Every color, White included, opens only its own door.'],
   ['Open', 'The door stays open about 30 minutes. A warning shows before it closes.'],
   ['Closed', 'A short cooldown, then the chest is cleared and refilled.'],
 ])}
-<p>All fifteen colours have a vault door. A raid charge does nothing to them.</p>
+<p>All fifteen colors have a keycard room door. A raid charge does nothing to them.</p>
 
-<h3>Where to look</h3>
-<p>No coordinates. Five hints, and the rest is yours to find.</p>
-<ul>
-  <li><strong>Green:</strong> an industrial coast town in the east.</li>
-  <li><strong>Blue:</strong> inland, near an old village in the east.</li>
-  <li><strong>Red:</strong> a hut, high up.</li>
-  <li><strong>Black:</strong> far from the roads, north of the middle.</li>
-  <li><strong>Purple:</strong> up in the north-west corner of the map.</li>
-  <li>The other nine doors are spread across the map, a long walk from each other.</li>
-</ul>
+<h3>Finding the doors</h3>
+<p>All 15 keycard room doors are marked on the <a href="@/map/">map</a>, each pin in its card color. The key crates and anything inside a room are not marked, so finding those is up to you.</p>
 
 <h2>Keyed crates</h2>
 ${strip([['MrNewb_Key_Police', 'Police key'], ['MrNewb_Key_Military', 'Military key']])}
 <p>These use plain keys, not cards. A key is used up when it opens a crate, and the wrong key does nothing.</p>
-${table(['Crate', 'Key', 'Where it stands'], [
+${table(['Crate', 'Key', 'Where the crate stands'], [
   ['Police crate', 'Police key', 'Police stations and the prison'],
   ['Civilian crate', 'Civilian key', 'Houses and towns'],
   ['Hunter crate', 'Hunter key', 'Hunting camps'],
   ['Military crate', 'Military key', 'Military sites. Some wait 30 seconds before they open.'],
   ['Fishing crate', 'Fishing key', 'Boathouses'],
 ])}
-<p>The loot matches the name: police gear from Police crates, fishing gear from Fishing crates. A few supply and reserve crates are also out there, and they open with a crowbar instead.</p>
+<p>The loot matches the name: police gear from Police crates, fishing gear from Fishing crates. A few supply and cache crates need no key at all, they just take 20 to 25 seconds to open by hand. Bunker reserve crates take a Military key. A crowbar does not open any of them.</p>
 
 <h2>Lock rooms</h2>
-<p>Three rooms sit behind a card reader: Fortress supply (Blue), Fortress armory (Red) and a Green Mountain room (Black). Each takes only its own colour.</p>`,
+<p>Three more rooms sit behind a card reader. One takes a Blue card, one a Red card and one a Black card. Each takes only its own color, and an alarm sounds while it is open.</p>`,
 })
 
 // KOTH
@@ -489,13 +484,13 @@ add({
   title: 'Map',
   nav: 'Map',
   fq: '99.2',
-  desc: 'The Dead Signal map: traders, vault doors, quest givers, helicopter pickups, safe zones and towns. The same places the in-game map marks.',
+  desc: 'The Dead Signal map: traders, keycard room doors, quest givers, helicopter pickups, safe zones and towns, with all 15 keycard room doors pinned.',
   station: 'vaults',
   wide: true,
   scripts: ['map.js'],
   body: `
 <h1>Map</h1>
-<p class="lede">The same places your in-game map marks. Drag to move, scroll or pinch to zoom, tap a pin for what it is and what to bring.</p>
+<p class="lede">The places your in-game map marks, plus all 15 keycard room doors. Drag to move, scroll or pinch to zoom, tap a pin for what it is and what to bring.</p>
 <div class="mapapp">
   <div class="map-stage">
     <div class="map-view" id="map-view">
@@ -504,14 +499,15 @@ add({
       <div class="map-ui map-coord" id="map-coord">x 0  z 0</div>
       <div class="map-ui map-scale" id="map-scale"></div>
       <div class="map-card" id="map-card" hidden></div>
-      <noscript><p class="note">The map needs JavaScript. The pages for <a href="@/keycards/">key cards</a> and <a href="@/market/">the market</a> describe the same places in words.</p></noscript>
+      <noscript><p class="note">The map needs JavaScript. The pages for <a href="@/keycards/">keycards</a> and <a href="@/market/">the market</a> describe the same places in words.</p></noscript>
     </div>
   </div>
   <aside class="map-rail" aria-label="Map layers and search">
-    <div><label for="map-q">Find a place</label><input id="map-q" type="search" placeholder="Green vault, Kamenka, Crowley" autocomplete="off"><ul class="map-results" id="map-results" hidden></ul></div>
+    <div><label for="map-q">Find a place</label><input id="map-q" type="search" placeholder="Green keycard room, Kamenka, Crowley" autocomplete="off"><ul class="map-results" id="map-results" hidden></ul></div>
     <div><span class="rail-h">Layers</span><div class="map-layers" id="map-layers"></div></div>
     <p class="map-note"><b>Krasnostav Safe Zone.</b> It works like every green safe zone. Inside the outline nobody takes damage or bleeds, vehicles are protected, infected and animals are cleared, and you cannot plant a charge or breach a door. Items left on the ground are cleaned up after 15 minutes.</p>
-    <p class="map-note">Coordinates are in metres, x east and z north, the same numbers the game uses. The base is the game's own satellite map.</p>
+    <p class="map-note"><b>Keycard rooms.</b> All 15 doors are pinned, each in its card color. Key crates and what is inside the rooms are not marked.</p>
+    <p class="map-note">Coordinates are in meters, x east and z north, the same numbers the game uses. The base is the game's own satellite map.</p>
   </aside>
 </div>`,
 })
@@ -532,7 +528,8 @@ add({
   <li>The welcome chain begins on your first spawn.</li>
   <li>Quest givers stand around the map. Talk to one to see what they need.</li>
   <li>Items with a BARTER label are for hand-ins, so keep them.</li>
-  <li>Hunting and fishing work comes from the Hunter on the ship. See <a href="@/hunting/">Hunting and fishing</a>.</li>
+  <li>Hunting and fishing work comes from Hank on the ship. See <a href="@/hunting/">Hunting and fishing</a>.</li>
+  <li>The Dispatch board posts daily and weekly contracts and a daily treasure dig. Secure case upgrades are Dispatch quests too. See <a href="@/market/">Market</a>.</li>
   <li>Hand-ins use items you find or make. See the <a href="@/recipes/">recipe bench</a> for how to craft them.</li>
 </ul>`,
 })
@@ -557,10 +554,24 @@ add({
   <li>History shows what you bought and sold.</li>
 </ul>
 <h2>Sell-only items</h2>
-<p>Base building items and base storage are <strong>sell-only</strong>. A trader buys them from you. You cannot buy them. Craft them instead.</p>
+<p>Base building items and base storage are <strong>sell-only</strong>. A trader buys them from you. You cannot buy them. Craft them instead. Most other loot that traders accept, such as extra weapons, magazines, attachments, clothing and wild finds, is sell-only too. If you carried it, a trader will almost always buy it.</p>
+<h2>What you get paid</h2>
+<p>A trader pays you a share of what it charges for the same item, and that share was raised from 45 to 72 percent of the buy price, which is about 60 percent more cash per sale. Quest cash was raised by the same amount. Some things keep the old, lower payout on purpose: cars, helicopters, vehicle parts, night vision, raid charges, base storage and the few items that already pay a lot in one sale. Every price is a range that moves with stock. Search them all on <a href="@/prices/">Trader prices</a>.</p>
+<h2>Secure cases</h2>
+<p>The Dispatch quests upgrade your secure case. Each step needs cash and loot parts handed in. Your case is swapped for the new one when you hand in, and everything inside moves across by itself. Anything that does not fit is lost for good and cannot be refunded.</p>
+${table(['Case', 'Slots', 'Cash handed in', 'Loot parts'], [
+  ['Mini', '-', 'Free on spawn', '-'],
+  ['Alpha', '4', '5,000', '4 metal plate, 3 duct tape'],
+  ['Beta', '6', '12,000', '8 metal plate, 5 duct tape'],
+  ['Epsilon', '8', '30,000', '12 metal plate, 5 wire, 3 epoxy'],
+  ['Gamma', '9', '70,000', '20 metal plate, 8 wire, 3 electronic repair kit'],
+  ['Kappa', '12', '150,000', '32 metal plate, 5 repair kits, 8 epoxy, 2 combination lock'],
+], { num: [1, 2] })}
+<p>You cannot take your case off, drop it or give it away. It only changes when you hand in an upgrade quest.</p>
+<p>A lost case can be bought back for the cash it took to earn, all the steps up to it added together (Alpha 5,000, Beta 17,000, Epsilon 47,000, Gamma 117,000, Kappa 267,000).</p>
 <h2>Tips</h2>
 <ul>
-  <li>Check the rarity colour before you sell. See <a href="@/rarity/">Rarity tiers</a>.</li>
+  <li>Check the rarity color before you sell. See <a href="@/rarity/">Rarity tiers</a>.</li>
   <li>Prices change when the server is rebalanced, so a price you remember can be out of date.</li>
   <li>Helicopters cost a lot and the stock is limited.</li>
   <li>Bank terminals and a bank chip let you store cash safely.</li>
@@ -573,13 +584,14 @@ add({
   title: 'Rarity tiers',
   nav: 'Rarity tiers',
   fq: '104.8',
-  desc: 'The eight rarity tiers on Dead Signal, their colours and what to expect from each.',
+  desc: 'The eight rarity tiers on Dead Signal, their colors and what to expect from each.',
   station: 'world',
   body: `
 <h1>Rarity tiers</h1>
-<p class="lede">Every item has a coloured strip. Learn the eight colours and you can judge a pile of loot at a glance.</p>
+<p class="lede">Every item has a colored strip. Learn the eight colors and you can judge a pile of loot at a glance.</p>
 <div>${TIERS.map((t) => `<div class="tier-row">${tierChip(t)}${strip(RAR_EX[t.id] || [])}<p>${esc(t.line)}</p></div>`).join('')}</div>
-<p>The strip shows on the item, in your hotbar and in the market. Higher tiers drop less often, so a blue strip is worth stopping for.</p>`,
+<p>The strip shows on the item, in your hotbar and in the market. Higher tiers drop less often, so a blue strip is worth stopping for.</p>
+<p>Almost nothing lies on the ground, so tiers are earned from where you look. House boxes give the low tiers, supply and police crates a step up, military crates and crashes more, airdrops the most. The 15 keycard rooms climb the same way, from Green up to Gold.</p>`,
 })
 
 // FAQ
@@ -589,31 +601,32 @@ add({
   title: 'FAQ',
   nav: 'FAQ',
   fq: '105.1',
-  desc: 'Frequently asked questions about Dead Signal: respawning, getting your gear back, key cards, King of the Hill and raiding.',
+  desc: 'Frequently asked questions about Dead Signal: respawning, getting your gear back, keycards, King of the Hill and raiding.',
   station: 'world',
   body: `
 <h1>FAQ</h1>
 <p class="lede">Short answers. If yours is not here, ask in the ${discord}.</p>
 ${faq('How do I respawn?', '<p>The respawn menu opens by itself after you die. Pick Respawn and choose a spawn point. If it does not open, press Esc.</p>')}
 ${faq('How do I get my gear back?', '<p>Your things are in a body bag where you died. Go back and open it. Anyone can loot it, so be quick.</p>')}
-${faq('What are key cards?', '<p>Coloured cards that open locked crates and vault doors. Green, Blue, Red, Black and Purple form a chain: each opens a vault that gives the next card. See <a href="@/keycards/">Key cards and vaults</a>.</p>')}
-${faq('Where do I find the Purple card?', '<p>Open a Black crate or the Black vault. Green gives Blue, Blue gives Red, Red gives Black, and Black gives Purple. A Purple colour key can also turn up as loot.</p>')}
-${faq('A vault door did not open. Why?', '<p>Check the colour. Each door wants its own card, and the wrong one is refused. After someone uses a door it also has a short cooldown.</p>')}
-${faq('How do I open a colour key crate?', '<p>Use the matching card or colour key, crouched, aiming at the crate. The wrong one is refused. Two crates per colour hide in buildings across the map.</p>')}
+${faq('What are keycards?', '<p>Colored cards that open locked crates and keycard room doors. There are 15 colored keycards, and each opens its own matching keycard room. Five of them, Green, Blue, Red, Black and Purple, also form a chain: each room gives the next card. See <a href="@/keycards/">Keycard rooms</a>.</p>')}
+${faq('Where do I find the Purple card?', '<p>Open a Black crate or the Black keycard room. Green gives Blue, Blue gives Red, Red gives Black, and Black gives Purple. A Purple color key can also turn up as loot.</p>')}
+${faq('A keycard room door did not open. Why?', '<p>Check the color. Each door wants its own card, and the wrong one is refused. After someone uses a door it also has a short cooldown.</p>')}
+${faq('How do I open a color key crate?', '<p>Use the matching card or color key, crouched, aiming at the crate. The wrong one is refused. Two crates per color hide in buildings across the map.</p>')}
 ${faq('How do I see the leaderboard?', '<p>Type <code>/top</code> in chat, or open the Leaderboard in the Hub.</p>')}
 ${faq('What is King of the Hill?', '<p>A timed event. A hill appears on the map, and whoever holds it long enough wins a loot crate. See <a href="@/koth/">King of the Hill</a>.</p>')}
 ${faq('How do I raid a base?', `<p>Make a raid charge and plant it on a door, gate, hatch or window. Walls cannot be breached. A tier 3 door needs 4 light charges or 2 heavy. See <a href="@/raiding/">Raiding</a>.</p>`)}
 ${faq('How long does a raid take?', `<p>Each light charge costs about ${mins(P.plant_seconds + P.fuse_seconds)} to plant and wait out. A tier 1 door needs one charge, a tier 3 door needs four light ones.</p>`)}
 ${faq('Can I raid walls?', '<p>No. Only doors, gates, hatches and windows can be breached.</p>')}
-${faq('What do the item colours mean?', '<p>Rarity. Grey is junk, green is useful, blue is rare, purple is epic, and it climbs from there. See <a href="@/rarity/">Rarity tiers</a>.</p>')}
+${faq('What do the item colors mean?', '<p>Rarity. Gray is junk, green is useful, blue is rare, purple is epic, and it climbs from there. See <a href="@/rarity/">Rarity tiers</a>.</p>')}
 ${faq('Can I craft base kits?', '<p>Yes, at a workbench with a blueprint. The recipe bench lists every piece. Traders only buy base items from you, they do not sell them.</p>')}
 ${faq('When does the server restart?', '<p>Every six hours: 00:00, 06:00, 12:00 and 18:00 server time, which is US Eastern. A banner counts down first. See <a href="@/server-info/">Server info</a>.</p>')}
 ${faq('How many players can be in a group?', '<p>Six, clan and team together. See <a href="@/server-info/">Server info</a>.</p>')}
-${faq('Can I have more than one base?', '<p>No. Each player can claim one territory.</p>')}
+${faq('Can I have more than one base?', '<p>No. Each player can claim one territory, and a second flag is refused. Your clan, up to six members, can build inside it with you. Outsiders cannot build there.</p>')}
 ${faq('Where do I sell meat and pelts?', '<p>At the Hunter stall on the ship. See <a href="@/hunting/">Hunting and fishing</a>.</p>')}
+${faq('How many weapons are there?', '<p>More than 200 different guns, and over 470 counting every finish and camo, plus about 40 melee weapons. See <a href="@/survival/">Survival and crafting</a>.</p>')}
 ${faq('How do I link my Discord?', '<p>Type /link in the Discord and paste the code it gives you into the game. See <a href="@/discord/">Discord and linking</a>.</p>')}
 ${faq('What proof do I need for a ticket?', '<p>Player reports need a video or screenshots. Lost loot needs proof of the item and the loss. Bug reports need numbered steps. See <a href="@/discord/">Discord and linking</a>.</p>')}
-${faq('Is this an official site?', '<p>No. It is a fan-made guide by players. It is not affiliated with Bohemia Interactive.</p>')}
+${faq('Who runs this guide?', '<p>It is the Dead Signal server\'s own guide, written by the people who play and run it. It is not affiliated with Bohemia Interactive.</p>')}
 ${faq('A detail looks wrong.', '<p>The server changes often. Tell us in the Discord and we will fix the page.</p>')}
 ${faq('Who made all the items and features?', '<p>A lot of people. See the <a href="@/credits/">Credits</a> page.</p>')}
 <p class="btns"><a class="btn" href="${SITE.discord}" rel="noopener">Ask on Discord</a></p>`,
@@ -626,7 +639,7 @@ add({
   title: 'Credits',
   nav: 'Credits',
   fq: '105.9',
-  desc: 'Credits for the creators whose work Dead Signal uses, repacks or adapts, with Workshop links and licences.',
+  desc: 'Credits for the creators whose work Dead Signal uses, repacks or adapts, with Workshop links.',
   station: 'credits',
   wide: false,
   body: `
@@ -634,63 +647,93 @@ add({
 <p class="lede">A server is a stack of other people's work. This is the list of whose.</p>
 ${note('Reviewed periodically', '<p>These credits are checked against what the server actually runs, and we audit them from time to time. If your work is missing or wrong here, tell us on Discord and we will fix it.</p>')}
 
-<h2>Repacked, with the permission stated on each page</h2>
-<p>These packs are repacked into the server's own asset mod with changed class names. Each author's terms are on their Workshop page.</p>
+<h2>Repacked with credit</h2>
+<p>These packs are repacked into the server's own asset mod with changed class names. Each author's Workshop page has the original.</p>
 ${table(['Creator', 'Mod', 'What it gives the server'], [
   cr('peetpan', 'CookZ', wsl(3302732231, 'CookZ'), 'Recipes, dishes, the cookbook, scripts and models for cooking.', 'Third-party art credited by the author: box model after gulvtaepper (CC BY 4.0), icons from Flaticon and Freepik artists. Only class names were changed.'),
   cr('7ka', 'CookZ Realistic Packaging', wsl(3566508757, 'CookZ Realistic Packaging'), 'Realistic can, box and cheese textures for CookZ.'),
   cr('The One Who Knocks (credits: Kyle)', "TOWK's Medical", wsl(3786013374, "TOWK's Medical"), 'Field treatment kits, injectors and pills, with their actions and effects.'),
-  cr('Averie (LifeAfter)', 'MegaFoodPack', wsl(2789302074, 'MegaFoodPack'), 'A large pack of food items. Repacked, not to be re-released as our own.'),
-  cr('Sir Kydric', 'Namalsk Clothing Expansion', wsl(2319479581, 'Namalsk Clothing Expansion'), 'Extra clothing. Free to repack with credit and link.'),
+  cr('Averie (LifeAfter)', 'MegaFoodPack', wsl(2789302074, 'MegaFoodPack'), 'A large pack of food items.'),
+  cr('Sir Kydric', 'Namalsk Clothing Expansion', wsl(2319479581, 'Namalsk Clothing Expansion'), 'Extra clothing.'),
   cr('HennySea, after More Containers and Decorations', 'More Containers V2', wsl(3450039079, 'More Containers V2') + ' (original ' + ext(ws(1638457776), 'here') + ')', 'Storage containers and crafted container items.'),
-  cr('SPBuilding authors', 'SPBuilding', wsl(2177232791, 'SPBuilding'), 'Building models. Repack is allowed.'),
-  cr('Bohemia Interactive (Arma 2 Sample Models)', 'Enterable Buildings (Hero)', wsl(2902339238, 'Enterable Buildings'), 'Enterable buildings, under the Arma Public License Share Alike for noncommercial DayZ use.'),
+  cr('SPBuilding authors', 'SPBuilding', wsl(2177232791, 'SPBuilding'), 'Building models.'),
+  cr('Bohemia Interactive (Arma 2 Sample Models)', 'Enterable Buildings (Hero)', wsl(2902339238, 'Enterable Buildings'), 'Enterable buildings, from the Arma 2 sample models (Arma Public License Share Alike).'),
   cr('JNG (Jingles)', 'Static Military Planes, Vehicles and Equipment', wsl(3617359464, 'Static Military'), 'Three static helicopters: UH-1Y Venom, MV-22 Osprey and CH-47 Chinook. Only models and textures were taken.'),
-  cr('KDOG / boostit18', 'Bunch Of Keys', wsl(3427366886, 'Bunch Of Keys'), 'Vault door, key and card models, textures and sounds, plus the suitcase model for house boxes.'),
-  cr('DaddyPrapor', 'Modular Vest System', wsl(1962144102, 'Modular Vest System'), 'Modular vests and pouches.', 'The author allows repacking and use; we adapted its patches for Dead Signal.'),
+  cr('KDOG / boostit18', 'Bunch Of Keys', wsl(3427366886, 'Bunch Of Keys'), 'Keycard room door, key and card models, textures and sounds, plus the suitcase model for house boxes.'),
+  cr('DaddyPrapor', 'Modular Vest System', wsl(1962144102, 'Modular Vest System'), 'Modular vests and pouches.', 'We adapted its patches for Dead Signal.'),
   cr('jad', 'AimSounds', wsl(2550932214, 'AimSounds'), 'Weapon aiming sounds.'),
 ])}
 
 <h2>Used as they are</h2>
-<p>These run unchanged. We only edit their settings and item lists.</p>
+<p>These run unchanged. We only edit their settings and item lists. Thank you to everyone listed.</p>
+
+<h2>Frameworks</h2>
 ${table(['Creator', 'Mod', 'What it gives the server'], [
-  cr('BreezyGoinCrazy', 'Paragon Gear', wsl(2820370970, 'Paragon Gear'), 'Armour and gear.'),
-  cr('Author not recorded in our files', 'Community Framework (CF)', wsl(1559212036, 'CF'), 'Core framework for other mods.'),
-  cr('Author not recorded in our files', 'Dabs Framework', wsl(2545327648, 'Dabs Framework'), 'UI framework.'),
-  cr('Author not recorded in our files', 'DayZ Expansion Bundle and Licensed', wsl(2572331007, 'Expansion Bundle') + ' ' + wsl(2116157322, 'Expansion Licensed'), 'Market, traders, quests, AI, vehicles, helicopters, party and ATM.'),
-  cr('Author not recorded in our files', 'Base Building Plus', wsl(1710977250, 'Base Building Plus'), 'Base building with three tiers.'),
-  cr('Author not recorded in our files', 'MMG Base Storage', wsl(3210162677, 'MMG Base Storage'), 'Storage for bases.'),
-  cr('Author not recorded in our files', 'RaG Core', wsl(3556131153, 'RaG Core'), 'Core for RaG items.'),
-  cr('Author not recorded in our files', 'RaG Base Items', wsl(2878980498, 'RaG Base Items'), 'Base items and decor.'),
-  cr('Author not recorded in our files', 'Agriculture Core', wsl(3690289718, 'Agriculture Core'), 'Farming.'),
-  cr('Author not recorded in our files', 'Cannabis Plus', wsl(1932611410, 'Cannabis Plus'), 'Cannabis plants and stations.'),
-  cr('Author not recorded in our files', 'CJ187 More Items', wsl(2040039995, 'CJ187 More Items'), 'Extra items.'),
-  cr('Author not recorded in our files', 'Drippy Sneakers', wsl(2931436407, 'Drippy Sneakers'), 'Shoes.'),
-  cr('Author not recorded in our files', 'Forward Operator Gear', wsl(2931560672, 'Forward Operator Gear'), 'Military clothing and kit.'),
-  cr('Author not recorded in our files', 'SNAFU Weapons', wsl(2443122116, 'SNAFU Weapons'), 'Weapons.'),
+  cr("◣ ▲▼▲, Arkensor, Jacob_Mango", 'Community Framework (CF)', wsl(1559212036, 'CF'), 'Core framework for other mods.'),
+  cr('dab', 'Dabs Framework', wsl(2545327648, 'Dabs Framework'), 'UI framework.'),
 ])}
-<p>Where our files do not record an author, we link the Workshop page instead of guessing a name. If you know one, tell us and we will add it.</p>
+
+<h2>DayZ Expansion</h2>
+${table(['Creator', 'Mod', 'What it gives the server'], [
+  cr("◣ ▲▼▲, ZeRoY, Josecitox, Not A Banana, LieutenantMaster, Jacob_Mango, thurston, Steve aka Salutesh, Wardog, DayZ Expansion, Camino", 'DayZ Expansion Bundle', wsl(2572331007, 'Expansion Bundle'), 'Market, traders, quests, AI, vehicles, helicopters, party and ATM.'),
+  cr("◣ ▲▼▲, ZeRoY, Josecitox, Not A Banana, Cooltrain, Jacob_Mango, thurston, Steve aka Salutesh, D O J, Kola, dab, Wardog, DayZ Expansion, Camino", 'DayZ Expansion Licensed', wsl(2116157322, 'Expansion Licensed'), 'The licensed Expansion add-ons.'),
+])}
+
+<h2>Building and storage</h2>
+${table(['Creator', 'Mod', 'What it gives the server'], [
+  cr("MisterMuppit, Turdless the Turdle, [ANML] Asshat-swag, DaemonForge, HennySea, jest, Chris P. Bacon, Jacob_Mango, PhantomByte, Chopper", 'Base Building Plus', wsl(1710977250, 'Base Building Plus'), 'Base building with three tiers.'),
+  cr('Mighty Moitzbert', 'MMG Base Storage', wsl(3210162677, 'MMG Base Storage'), 'Storage for bases.'),
+  cr('RaG Tyson', 'RaG Base Items', wsl(2878980498, 'RaG Base Items'), 'Base items and decor.'),
+  cr('RaG Tyson', 'RaG Core', wsl(3556131153, 'RaG Core'), 'Core for RaG items.'),
+])}
+
+<h2>Farming</h2>
+${table(['Creator', 'Mod', 'What it gives the server'], [
+  cr('IceBlade', 'Agriculture Core', wsl(3690289718, 'Agriculture Core'), 'Farming.'),
+  cr('IceBlade, Dumpgrah, kuli_vt', 'Cannabis Plus', wsl(1932611410, 'Cannabis Plus'), 'Cannabis plants and stations.'),
+])}
+
+<h2>Items and clothing</h2>
+${table(['Creator', 'Mod', 'What it gives the server'], [
+  cr('CJ187', 'CJ187 More Items', wsl(2040039995, 'CJ187 More Items'), 'Extra items.'),
+  cr('tteett', 'Drippy Sneakers', wsl(2931436407, 'Drippy Sneakers'), 'Shoes.'),
+  cr('AJ45', 'Forward Operator Gear', wsl(2931560672, 'Forward Operator Gear'), 'Military clothing and kit.'),
+  cr('BreezyGoinCrazy', 'Paragon Gear', wsl(2820370970, 'Paragon Gear'), 'Armor and gear.'),
+])}
+
+<h2>Weapons</h2>
+${table(['Creator', 'Mod', 'What it gives the server'], [
+  cr("ScareCrow, Mono, Mr. Jay, Inkota, Mr. Fitch, Smilee, Chimere, Lad, janstey, Tscherremie, Bennyboy, Harlowe", 'SNAFU Weapons', wsl(2443122116, 'SNAFU Weapons'), 'Weapons.'),
+])}
+
+<h2>Boss creatures</h2>
+<p>The monsters for the boss events are Workshop creatures, repacked into one boss mod with new patch names. They are live on the server.</p>
+${table(['Creator', 'Mod', 'What it gives the server'], [
+  cr('Beetle Bloods', 'Pahen Monstr', wsl(3816442038, 'Pahen Monstr'), 'The Pahen monster, its models, textures, sounds and effects.', 'Some sound effects were made with ElevenLabs and Adobe Firefly, as the author notes.'),
+  cr('Kyyz (NadeDevelopment)', 'Custom Zombies: The Astronaut, The Butcher and The Zombie Bear', wsl(3557687387, 'TCHCZombies'), 'Three boss creatures: the Butcher, the Astronaut and a zombie bear.'),
+  cr('Beetle Bloods', 'Branch Monster', wsl(3805656847, 'Branch Monster'), 'The Branch monster, its model, textures and sounds.', 'Some sound effects were made with ElevenLabs and Adobe Firefly, as the page notes.'),
+])}
 
 <h2>Code we adapted</h2>
 ${table(['Creator', 'Work', 'What we took'], [
-  cr('nanidev', 'Forest Encounters 0.3.0', ext('https://github.com/nanidev/ForestEncounters', 'github.com/nanidev/ForestEncounters') + ', MIT licence', 'Scripts, particle and material definitions and sound classes, renamed and given an on/off setting.', 'We drew our own crow texture. The licence text ships with our mod.'),
-  cr('Zenarchist', 'Zen Raid Alarm', wsl(3297571122, 'Workshop') + ' ' + ext('https://github.com/ZenarchistCode/ZenRaidAlarm', 'GitHub'), 'The rack, packed rack, radar dish, proxies, textures and alarm sound. Scripts and menu are ours.', 'The Workshop page allows repacking and any other use.'),
+  cr('nanidev', 'Forest Encounters 0.3.0', ext('https://github.com/nanidev/ForestEncounters', 'github.com/nanidev/ForestEncounters') + ', MIT', 'Scripts, particle and material definitions and sound classes, renamed and given an on/off setting.', 'We drew our own crow texture.'),
+  cr('Zenarchist', 'Zen Raid Alarm', wsl(3297571122, 'Workshop') + ' ' + ext('https://github.com/ZenarchistCode/ZenRaidAlarm', 'GitHub'), 'The rack, packed rack, radar dish, proxies, textures and alarm sound. Scripts and menu are ours.'),
 ])}
 <p>Three Sketchfab 3D models are also credited from the Zen Raid Alarm pack: ${ext('https://sketchfab.com/3d-models/old-scifi-satellite-dish-f01a91e9773e4622b25c4d27903e85c6', 'Old sci-fi satellite dish')}, ${ext('https://sketchfab.com/3d-models/shield-rack-05ab5d8e85c84463b6648d52e1e45b24', 'Shield rack')} and ${ext('https://sketchfab.com/3d-models/cardboard-box-1bcef93a72c74e9683720788716ed9a6', 'Cardboard box')}.</p>
 
 <h2>Adapted 3D models</h2>
 ${table(['Creator', 'Work', 'What we did'], [
-  cr('carlcapu9', 'Backrooms VR', ext('https://sketchfab.com/3d-models/backrooms-vr-d9b98eca8d064d0eafcd7f5484bb61ed', 'Model page') + ', ' + ext('https://sketchfab.com/carlcapu9', 'creator') + ', ' + ext('https://creativecommons.org/licenses/by/4.0/', 'CC Attribution 4.0'), 'A backrooms level model, adapted for Dead Signal: split into pieces, simplified, textures resized and collision added.', 'Not endorsed by the creator.'),
+  cr('carlcapu9', 'Backrooms VR', ext('https://sketchfab.com/3d-models/backrooms-vr-d9b98eca8d064d0eafcd7f5484bb61ed', 'Model page') + ', ' + ext('https://sketchfab.com/carlcapu9', 'creator') + ', ' + ext('https://creativecommons.org/licenses/by/4.0/', 'CC BY 4.0'), 'A backrooms level model, adapted for Dead Signal: split into pieces, simplified, textures resized and collision added.', 'Not endorsed by the creator.'),
 ])}
 
 <h2>Map imagery</h2>
 <p>The map page uses the Chernarus satellite imagery from the game itself. Chernarus map imagery &copy; Bohemia Interactive.</p>
 
 <h2>Made in-house by MrNewb</h2>
-<p>These are our own work: the loot system, key crates and vault doors, raid charges, the admin and staff menu, King of the Hill, bank, extraction, factions, the market window, quests, rarity badges, survival tweaks, the keypad lock, body bags, gear fit, trader hub, sky and custom props, plus the Dead Signal loot props, bags and original art.</p>
+<p>These are our own work: the loot system, key crates and keycard room doors, raid charges, the admin and staff menu, King of the Hill, bank, extraction, factions, the market window, quests, rarity badges, survival tweaks, the keypad lock, body bags, gear fit, trader hub, sky and custom props, plus the Dead Signal loot props, bags and original art.</p>
 
 <h2>Thank you</h2>
-<p>To every modder who published their work and every player who told us what broke. DayZ belongs to Bohemia Interactive. This site is a fan project and uses none of their art.</p>`,
+<p>To every modder who published their work and every player who told us what broke. DayZ belongs to Bohemia Interactive. This site is not affiliated with them and uses none of their art.</p>`,
 })
 
 // SERVER INFO
@@ -703,8 +746,34 @@ add({
   station: 'start',
   body: `
 <h1>Server info and rules</h1>
-<p class="lede">When the server restarts and the few rules that shape how you build and group up.</p>
-${soon('<p>The restart times, the group size, the base rule and the darker nights come with the next server update. Until then the old values still apply.</p>')}
+<p class="lede">The server rules, when the server restarts and the few limits that shape how you build and group up.</p>
+<h2>Rules</h2>
+<p>Dead Signal is a hard server, not a lawless one. The rules are short. Play hard, play fair. They are the same as the ones pinned in the Discord rules channel.</p>
+<h3>Play fair</h3>
+<ol class="rules" start="1">
+  <li>No cheating, hacks, scripts or macros.</li>
+  <li>No exploits or glitching. That covers duping, getting inside walls or terrain, and abusing a bug for loot or kills. Found one? Report it in a ticket, do not use it.</li>
+  <li>No duplicating items, ever. Dupes and anything gained from them are removed and can lead to a ban.</li>
+</ol>
+<h3>Respect people</h3>
+<ol class="rules" start="4">
+  <li>Be decent in chat and voice. Banter is fine, harassment, slurs, threats and hate are not.</li>
+  <li>No spam, no advertising other servers or communities, no scam links.</li>
+  <li>English in the public channels so staff can follow along.</li>
+  <li>Keep personal details of other people private. No doxxing.</li>
+</ol>
+<h3>In the world</h3>
+<ol class="rules" start="8">
+  <li>Raiding is part of the game. Only doors, gates, hatches and windows can be breached, and trader safe zones are off limits. See <a href="@/raiding/">Raiding</a>.</li>
+  <li>One base per player and groups of up to six. Do not work around either limit.</li>
+  <li>Do not build to block keycard room doors, traders or spawn points.</li>
+</ol>
+<h3>Staff and appeals</h3>
+<ol class="rules" start="11">
+  <li>Staff decisions stand in the moment. Follow the instruction first, argue after in a ticket.</li>
+  <li>Ban appeals go through a ticket, category Ban appeal. Be honest and short. Report a player with a clip or screenshots, not rumours.</li>
+</ol>
+<p>Breaking a rule can mean a warning, a timeout, a kick or a ban, depending on how bad it is. Something looks wrong? Open a ticket in the tickets channel on Discord. See <a href="@/discord/">Discord and linking</a>.</p>
 <h2>Restarts</h2>
 <p>The server restarts four times a day, every six hours: <strong>00:00, 06:00, 12:00 and 18:00 server time</strong>. Server time is US Eastern. A backup is taken first, so nothing is lost.</p>
 <ul>
@@ -714,9 +783,10 @@ ${soon('<p>The restart times, the group size, the base rule and the darker night
 </ul>
 <h2>Rules that change how you play</h2>
 <dl class="facts">
-  <dt>One base per player</dt><dd>You can claim one territory. A second flag is refused. Friends in your group can still join your territory.</dd>
+  <dt>One base per player</dt><dd>You can claim one territory. A second flag is refused. Your clan can build inside your territory, up to six members. Outsiders cannot build there, they can only dismantle.</dd>
   <dt>Groups of up to six</dt><dd>A clan or team holds at most six members, counted together. You cannot invite a seventh.</dd>
-  <dt>No building near vault doors</dt><dd>Nobody can place base pieces or claim a flag close to a vault door. The circle shows on the map. Pick another spot. See <a href="@/keycards/">Key cards and vaults</a>.</dd>
+  <dt>No building near keycard room doors</dt><dd>Nobody can place base pieces or claim a flag close to a keycard room door. If a placement is refused near one, pick another spot. See <a href="@/keycards/">Keycard rooms</a>.</dd>
+  <dt>Wipes are manual</dt><dd>Nothing wipes on a timer. When the server is wiped it is done by hand and announced in the Discord.</dd>
   <dt>Safe zones</dt><dd>Trader hubs stay safe. No charges, no raids. See <a href="@/getting-started/">Getting started</a>.</dd>
 </dl>
 <h2>Darker nights</h2>
@@ -737,13 +807,12 @@ add({
   body: `
 <h1>Food and water</h1>
 <p class="lede">Traders keep you alive, but only just. A real meal comes from a hunt, a fishing trip or a loot find.</p>
-${soon('<p>These shop changes come with the next server update. Until then traders still list the full food range.</p>')}
 <h2>What traders sell</h2>
 <p>A new survivor can buy enough to stay alive and nothing more.</p>
 <dl class="facts">
   <dt>Tins and dry food</dt><dd>Baked beans, sardines, crackers and rice. They cost a fair amount, so buying every meal gets expensive fast.</dd>
   <dt>Water</dt><dd>Water bottle, canteen, glass bottle and filtering bottle. Pumps and wells give water for free.</dd>
-  <dt>Garden produce</dt><dd>Potato, tomato, pumpkin, sliced pumpkin, zucchini, bell pepper and potato seeds. Seeds let you grow your own. See <a href="@/survival/">Survival and crafting</a>.</dd>
+  <dt>Garden produce</dt><dd>Potato, tomato, pumpkin, sliced pumpkin, zucchini and bell pepper, plus potato seeds and a few more seed packs. Seeds let you grow your own. See <a href="@/survival/">Survival and crafting</a>.</dd>
 </dl>
 <p>Everything else is <strong>sell-only</strong>: sweets, soda, snack food, other tins, bread, cheese, fruit and mushrooms. You can still sell what you find, you cannot buy it back. Meat and fish are not sold to players at all.</p>
 <h2>Where the real food comes from</h2>
@@ -752,13 +821,13 @@ ${soon('<p>These shop changes come with the next server update. Until then trade
   <li><strong>Fishing.</strong> Carp, mackerel, steelhead and pollock.</li>
   <li><strong>Foraging.</strong> Berries, fruit and mushrooms grow in the woods.</li>
   <li><strong>Farming.</strong> Grow potatoes, tomatoes and pumpkins at your base.</li>
-  <li><strong>Loot.</strong> Houses, loot boxes and the Orange key card crate hold tinned food.</li>
+  <li><strong>Loot.</strong> Houses, loot boxes and the Orange keycard crate hold tinned food.</li>
 </ul>
 <h2>How meat and fish sell</h2>
 <p>Meat and fish sell at the Hunter's stall on the ship, nowhere else. The price follows a simple curve.</p>
 <ol class="steps">
   <li><div><strong>The first few sales pay well.</strong> A steak pays most when the stall is short of it.</div></li>
-  <li><div><strong>Every sale drops the price.</strong> It falls fast. After about seven of one kind it is worth a few coins.</div></li>
+  <li><div><strong>Every sale drops the price.</strong> It falls fast. After about ten of one kind it is worth next to nothing.</div></li>
   <li><div><strong>It climbs back over a day.</strong> The stall slowly works its stock off, so a price you crushed is back to normal after about a day.</div></li>
   <li><div><strong>Everyone shares it.</strong> The limit is for the whole server, not per player. If someone sold a pile before you, the price is already low.</div></li>
 </ol>
@@ -775,17 +844,16 @@ add({
   station: 'world',
   body: `
 <h1>Hunting and fishing</h1>
-<p class="lede">Skin what you kill, carry it to the ship and sell it to Hank. Wild animals pay best.</p>
-${soon('<p>The Hunter stall and the hunting quests come with the next server update.</p>')}
+<p class="lede">Skin what you kill, carry it to the Hunter on the ship and sell it there. Wild animals pay best.</p>
 <h2>Where to sell</h2>
-<p>Hank has a stall in the market hall on the ship, at the east end, past the clothing and tool stalls. Hank himself stands on the top deck above it and gives out the hunting and fishing work. The stall <strong>buys only</strong>. It never sells.</p>
+<p>The Hunter has a stall in the market hall on the ship, on the east side, at the north end, next to the fishing stall. It is the only place that buys meat, fish and pelts. Hank stands on the top deck right above it and gives out the hunting and fishing work. The stall <strong>buys only</strong>. It never sells.</p>
 <h2>What sells</h2>
 <ul>
   <li><strong>Pelts.</strong> Wolf, deer, boar, cow, sheep, goat and pig. Bigger and meaner animals pay more. Farm animals pay little on purpose.</li>
   <li><strong>Meat.</strong> Every kind of steak.</li>
   <li><strong>Fish.</strong> All the fish you catch.</li>
 </ul>
-<p>Each sale lowers the price a little and it settles after a few. Sell as you go. For how meat and fish prices behave, see <a href="@/food/">Food and water</a>.</p>
+<p>Each sale lowers the price and it climbs back over about a day. Sell as you go. For how meat and fish prices behave, see <a href="@/food/">Food and water</a>.</p>
 <h2>How to hunt</h2>
 <ol class="steps">
   <li><div><strong>Bring a knife.</strong> You skin the animal with it and cut steaks.</div></li>
@@ -819,37 +887,55 @@ add({
   title: 'Events',
   nav: 'Events',
   fq: '100.2',
-  desc: 'Events on Dead Signal: airdrops, crash sites, convoys, bosses, vault waves, King of the Hill, the weekly event and holiday events.',
+  desc: 'Events on Dead Signal: airdrops, crash sites, convoys, bosses, keycard room waves, King of the Hill, the weekly event and holiday events.',
   station: 'world',
   body: `
 <h1>Events</h1>
-<p class="lede">Something is always happening somewhere. Most events are loud and others will come for the same loot.</p>
-${soon('<p>Armed crash site guards, announced bosses, vault waves, the weekly event and the holiday event come with the next server update. Airdrops, vanilla crash sites, convoys and King of the Hill are running now.</p>')}
+<p class="lede">Something is always happening somewhere. Most events are loud, and other survivors will come for the same loot.</p>
 <h2>Airdrops</h2>
-<p>A plane flies over and drops a crate with red smoke. The first one comes about 20 minutes after a restart, then one about every 75 minutes. A message tells you roughly where it lands. Crates are Military, Medical or Building. After the update, armed guards also stand around the crate.</p>
+<p>A plane flies over and drops a crate with red smoke. The first one comes about 20 minutes after a restart, then one about every 75 minutes. A message tells you roughly where it lands. Crates are Military, Medical or Building. Three armed guards arrive a little after it lands, and the crate is guarded by infected too.</p>
 <h2>Crash sites</h2>
 <p>Helicopter wrecks lie across the map with infected around them and locked crates inside. A Military key opens the crate. Some wrecks have armed patrols nearby.</p>
-<p>After the update a crash also happens on a schedule. A banner, a blast you can hear from far away, black smoke and a map pin tell you where. Four armed guards arrive one by one and infected come in waves. It stays for about 25 minutes. The first comes half an hour after a restart, then about every two hours.</p>
+<p>A crash also happens on a schedule. A banner, a blast you can hear from far away, black smoke and a map pin tell you where. Four armed guards arrive one by one and infected come in waves. It stays for about 25 minutes. The first comes half an hour after a restart, then about every two hours.</p>
 <h2>Convoys</h2>
 <p>Wrecked military convoys stand on the roads with loot in each wreck and infected soldiers around. Nothing announces them, so you find them by looking.</p>
 <h2>Bosses</h2>
-<p>A message names a boss target, where he is holding and his level. A map pin marks the spot. He is armed and so are his guards. A level 1 boss carries a Blue crate key, level 2 a Red key and level 3 a Black key. The first boss shows up 45 minutes after a restart, then about every 90 minutes, and each stays for up to an hour. Kill him and take the key from his body before it disappears.</p>
-<h2>Vault waves</h2>
-<p>When someone swipes a card at a vault door, the server announces the colour and the place. Infected then rush the door. The more people at the door, the bigger the wave. The Green door does not do this. See <a href="@/keycards/">Key cards and vaults</a>.</p>
+<p>A message names a boss target, where he is holding and his level. A map pin marks the spot. Armed leaders bring guards. Some spots hold a monster instead: the Pahen Monstr, the Branch Monster, the Butcher, the Astronaut, a Cosmonaut and a zombie bear. Monsters have far more health than a person, so bring real firepower. A level 1 boss carries a Blue crate key, level 2 a Red key and level 3 a Black key. The first boss shows up 45 minutes after a restart, then about every 90 minutes, and each stays for up to an hour. Kill it and take the key before it disappears.</p>
+<h2>Keycard room waves</h2>
+<p>When someone swipes a card at a keycard room door, the server announces the color and the place. Infected then rush the door. The more people at the door, the bigger the wave. The Green door does not do this. See <a href="@/keycards/">Keycard rooms</a>.</p>
 <h2>King of the Hill</h2>
 <p>A hill opens on the map and the crate goes to whoever holds it. See <a href="@/koth/">King of the Hill</a>.</p>
 <h2>Weekly event</h2>
 <p>Every Saturday at 19:00 server time a crash site and a boss appear together and stay for 30 minutes. If you only come for one event a week, make it this one. The Discord pings the Events role. See <a href="@/discord/">Discord and linking</a>.</p>
+<h2>Hordes</h2>
+<p>A horde of infected sets off along a route toward a town. You get a warning of about two minutes first. It is big, it grows with the number of players online, and a leader in the crowd carries a Blue crate key. If nobody is near, it gives up after a few minutes. The first comes about an hour and a half after a restart, then roughly every four hours.</p>
+<h2>Ambushed convoys</h2>
+<p>A convoy of wrecked military trucks appears on a road with a blast and black smoke. Armed raiders stand guard and infected arrive in waves. The crate on the convoy is take-only: grab what you can carry. It stays about 30 minutes. The first comes about 75 minutes after a restart, then about every three hours.</p>
 <h2>Patrols</h2>
-<p>Armed AI patrols walk the roads and towns, most of them in the east of the map. Guards also stand at military towers and police stations.</p>
+<p>Armed computer-run patrols walk the roads and towns, most of them in the east of the map. Guards also stand at military towers and police stations.</p>
 <h2>Treasure dig</h2>
 <p>A daily quest, Dig Order, sends you to a marked dig site. The site changes from day to day.</p>
 <h2>Holiday event</h2>
 <p>For the holidays, crashed sleighs, Christmas trees and bonfires appear around the map. They go away when the holiday event ends.</p>
-<h2>The Black Market trader</h2>
-<p>A trader who walks the map. It is not switched on yet and the team is testing it first. When it goes live it stays about 30 minutes at one place, then moves on. A message says what town it was seen near. It has no guards. If someone kills it, it is gone for an hour. It sells a rotating stock of cosmetics, clothing, basic supplies and loose ammo, and nothing stronger than the ship sells. It never sells weapons, armour, keys or explosives.</p>
-<h2>Being tested</h2>
-<p>Two more events are built but not on yet: a horde that marches on a town and an ambushed convoy with guards and a take-only crate. We will say here when they start.</p>`,
+<h2>Boss monsters</h2>
+<p>Eight of the fourteen boss spots now hold creatures from Workshop mods. They use the same rules as any boss: a message, a map pin and a crate key as the prize. See <a href="@/credits/">Credits</a> for the creators.</p>
+<h2>The Black Market trader (not on yet)</h2>
+<p>A trader who walks the map is built but switched off while the team tests it. When it goes live it stays about 30 minutes at one place, then moves on, and a message says what town it was seen near. It has no guards, and it never sells weapons, armor, keys or explosives. The ship traders stay where they are.</p>
+<h2>Bounty board</h2>
+<p>The bounty clerk on the market ship lets you put a price on another survivor. Anyone who hands in that survivor's ID card to the clerk collects it.</p>
+<ol class="steps">
+  <li><div><strong>Post a bounty.</strong> Talk to the bounty clerk on the ship, open the bounty board, search for a survivor the server has seen and set a reward. It costs a 5,000 fee on top of the reward. The fee is never refunded.</div></li>
+  <li><div><strong>Hunt.</strong> A survivor's ID card is on their body when they die. Take it. You cannot claim your own card, a card from your own group, or a bounty you posted yourself.</div></li>
+  <li><div><strong>Hand it in.</strong> Give the ID card to the bounty clerk. You are paid the bounties on that survivor, minus 25%. The card is used up and cannot be handed in twice.</div></li>
+</ol>
+<ul>
+  <li>Bounties last 7 days. When one runs out the reward goes back to whoever posted it, without the fee.</li>
+  <li>The poster can cancel with the bounty clerk and gets the reward back, without the fee.</li>
+  <li>Kills inside a safe zone do not count, and a bounty has to be posted before the death.</li>
+  <li>A reward is 1,000 to 250,000. One survivor can carry up to 1,000,000 in all.</li>
+</ul>
+<p>The Discord bounty-board channel shows who is wanted, what they are worth and how long is left. It also posts when a bounty is posted, collected or runs out. It never says who posted one. See <a href="@/discord/">Discord and linking</a>.</p>
+`,
 })
 
 // DISCORD
@@ -863,7 +949,7 @@ add({
   body: `
 <h1>Discord and linking</h1>
 <p class="lede">The Discord has the server status, event alerts, tickets and a leaderboard. Link your account to get your Discord roles in game.</p>
-${soon('<p>The Discord bot goes live with the next server update. Until then these channels and commands are not on.</p>')}
+${note('Being switched on', '<p>The bot is being turned on one channel at a time. If a command or a panel below is missing when you look, ask in the Discord.</p>')}
 <p><a class="btn" href="${SITE.discord}" rel="noopener">Join the Discord</a></p>
 <h2>Link your account</h2>
 <ol class="steps">
@@ -874,37 +960,53 @@ ${soon('<p>The Discord bot goes live with the next server update. Until then the
 <p>You can only link one game account to one Discord account. Typing a Steam number does not link you, because that would not prove it is yours.</p>
 <h2>Channels</h2>
 <dl class="facts">
-  <dt>Server status</dt><dd>One message that updates itself: online or offline, players, the next restart and the restart schedule.</dd>
-  <dt>Events</dt><dd>Airdrops, crash sites, bosses, vault waves and the weekly event as they happen.</dd>
-  <dt>Kill feed</dt><dd>Who killed whom, with what weapon, from how far and where the hit landed. It never shows a position.</dd>
-  <dt>Mod updates</dt><dd>A post when the mods you need to download change.</dd>
-  <dt>Leaderboard</dt><dd>Kills, best kill streaks and King of the Hill wins.</dd>
+  <dt>rules, how-to-join, info</dt><dd>The rules, the steps to connect and the server basics: restarts, group size and bases.</dd>
+  <dt>guides, faq, team</dt><dd>Short guides that point back to this wiki, quick answers, and who runs the server.</dd>
+  <dt>infographics</dt><dd>One-picture guides to server features, with an index that jumps to each one. The first is #safeupgrades, the Personal Stash Safe upgrades.</dd>
+  <dt>notification-roles</dt><dd>Pick the pings you want. See below.</dd>
+  <dt>link-account</dt><dd>Link your Discord to your survivor. See above.</dd>
+  <dt>server-status</dt><dd>One message that updates itself: online or offline, players, the next restart and the restart schedule.</dd>
+  <dt>events</dt><dd>Airdrops, crash sites, bosses, keycard room waves and the weekly event as they happen.</dd>
+  <dt>killfeed</dt><dd>Who killed whom, with what weapon, from how far and where the hit landed. It never shows a position.</dd>
+  <dt>mod-updates</dt><dd>A post when the mods you need to download change.</dd>
+  <dt>leaderboard</dt><dd>Kills, best kill streaks and King of the Hill wins.</dd>
+  <dt>bounty-board</dt><dd>One message that updates itself with who is wanted, the reward and the time left, plus a short post when a bounty is posted, collected or runs out. It never shows who posted a bounty. See <a href="@/events/">Events</a> for how bounties work.</dd>
+  <dt>changelog</dt><dd>Patch notes. The <a href="@/changelog/">Patch notes</a> page here has the same news.</dd>
+  <dt>Forums</dt><dd>Bug reports, suggestions, find-a-squad and a showcase of new work. One topic per post.</dd>
+  <dt>tickets</dt><dd>Private help, reports and appeals. See below.</dd>
+  <dt>support-the-server</dt><dd>How to chip in. See below.</dd>
 </dl>
 <h2>Alert roles</h2>
-<p>Pick the alerts you want in the roles channel, or type /roles. Each role pings you at most once every half hour. Take it off the same way.</p>
+<p>Pick the alerts you want in the notification-roles channel, or type /roles. Each role pings you at most once every half hour. Take it off the same way.</p>
 ${table(['Role', 'You get pinged for'], [
-  ['Events', 'Crash sites, bosses, vault waves, the weekly event'],
+  ['Events', 'Crash sites, bosses, keycard room waves, the weekly event'],
   ['Airdrops', 'Airdrops'],
-  ['Restarts', 'Restart and wipe notices'],
-  ['Updates', 'Server updates'],
+  ['Restarts', 'Wipe news and restart warnings, when they are turned on'],
+  ['Updates', 'A mod was updated and you need to download it again'],
 ])}
 <h2>Tickets</h2>
-<p>Type /ticket or use the buttons in the support channel and pick a category. The bot opens a private thread for you and the staff.</p>
+<p>Type /ticket or use the buttons in the tickets channel and pick a category. The bot opens a private channel that only you and the staff can see, and posts a short checklist of what is still needed.</p>
 ${table(['Category', 'What to bring'], [
   ['Report a player', '<strong>Proof is required.</strong> A video, a clip link or screenshots that show what happened, plus the player name, when and where. Without proof the staff cannot act.'],
   ['Report a bug', '<strong>Numbered steps.</strong> What you did, step by step, what you expected and what happened. A clip is welcome. A bug that cannot be repeated may be closed.'],
   ['Lost loot request', '<strong>Proof is required or it is declined.</strong> A screenshot or video of the item and the loss: your inventory before and after, the kill or crash, the time.'],
   ['Other', 'Anything else. Check this wiki first, many answers are here.'],
 ])}
-<p>One open ticket per person per category. The staff may ask for more proof in the thread.</p>
+<p>You can have one open ticket at a time, and three a day. The staff may ask for more proof in the channel and can add or remove people. When a ticket is closed you lose access and the channel is deleted after a while.</p>
 <h2>Voice rooms</h2>
-<p>Join the "Join to create" voice channel and the bot makes a room for you and moves you in. You run the room.</p>
+<p>Join the "Create Squad Voice" channel and the bot makes a room for you and moves you in. You run the room. A control panel is posted in the room's own chat and tags you when the room is made.</p>
 <ul>
-  <li>Lock it so only people you let in can join, or hide it.</li>
-  <li>Rename it, set a user limit and let a friend in with permit.</li>
-  <li>Use the buttons in the room's chat or the /voice commands.</li>
-  <li>The room is deleted after everyone leaves.</li>
+  <li>Lock it so only people you let in can join, or hide it. Permit lets a friend in while it is locked.</li>
+  <li>Kick someone out of your room, or kick and block them from it. The kick only removes them from your voice room. It is never a server kick or ban.</li>
+  <li>Rename it, set a user limit, hand the room to someone else, or close it.</li>
+  <li>Mods can use every control and cannot be kicked or blocked from any room.</li>
+  <li>If the owner leaves, someone still inside can claim the room after a few minutes.</li>
+  <li>The same controls are in the /voice commands. The room is deleted after everyone leaves.</li>
 </ul>
+<h2>Supporting the server</h2>
+<p>The support-the-server channel links to <a href="https://ko-fi.com/mrnewb" rel="noopener">ko-fi.com/mrnewb</a>. Support helps pay for running costs and for models and assets. Supporters get a Supporter role and a lounge channel to chat in. It buys no in-game advantage: no pay to win, no better loot or gear, no extra slots. The game is the same for everyone.</p>
+<h2>Roles</h2>
+<p>Linked means your Discord is linked to your survivor. Supporter is for people who chip in on Ko-fi. Events, Restarts, Airdrops and Updates are the alert roles above. The Mod Team role belongs to the staff.</p>
 <h2>Raid alerts</h2>
 <p>The bot does not send raid alerts. They come from the raid alarm item in the game.</p>`,
 })
@@ -919,13 +1021,13 @@ const BLURB = {
   recipes: 'Search every recipe by item, ingredient or tool.',
   combining: 'Drag one item onto another: attach, repair, fill, transform.',
   raiding: 'Charges, fuse times and how many a door takes.',
-  keycards: 'Fifteen card colours, thirty crates and fifteen vault doors.',
-  map: 'Traders, vault doors, quest givers and helicopter pickups.',
+  keycards: 'Fifteen card colors, thirty crates and fifteen keycard room doors.',
+  map: 'Traders, keycard room doors, quest givers and helicopter pickups.',
   koth: 'Six hills, a capture meter and a crate for the winner.',
   factions: 'Computer-run crews that roam, build and fight back.',
   quests: 'The welcome chain and what BARTER means.',
   market: 'The trader window, the cart and sell-only items.',
-  rarity: 'Eight strip colours, from junk to exotic.',
+  rarity: 'Eight strip colors, from junk to exotic.',
   'server-info': 'Restart times and the rules for bases and groups.',
   food: 'What traders sell, and how meat and fish sell.',
   events: 'Airdrops, crash sites, bosses, the weekly event and more.',
@@ -934,8 +1036,9 @@ const BLURB = {
   faq: 'Short answers to the usual questions.',
   credits: 'Whose work the server runs on.',
 }
+const ICON = { recipes: 'recipes', combining: 'recipes', raiding: 'raiding', keycards: 'raiding', koth: 'koth', factions: 'factions', hunting: 'hunting', food: 'hunting', quests: 'quests', events: 'events', map: 'map' }
 const logItems = ORDER.map((s) => {
   const p = pages.find((x) => x.slug === s)
-  return `<li><a href="@/${s}/"><span class="fq">${p.fq} MHz</span><span class="ti">${esc(p.nav || p.title)}</span><span class="de">${esc(BLURB[s] || p.desc)}</span><span class="go" aria-hidden="true">&rarr;</span></a></li>`
+  return `<li><a href="@/${s}/"><span class="fq">${ICON[s] ? `<i class="cat" style="--i:url(@/img/icons/${ICON[s]}.svg)"></i>` : ''}</span><span class="ti">${esc(p.nav || p.title)}</span><span class="de">${esc(BLURB[s] || p.desc)}</span><span class="go" aria-hidden="true">&rarr;</span></a></li>`
 }).join('\n')
 home.body = home.body.replace('{{LOG}}', logItems)

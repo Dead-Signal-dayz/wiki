@@ -74,14 +74,27 @@
       const q = input.value.trim().toLowerCase()
       if (q.length < 2) { close(); return }
       const list = await load()
-      const words = q.split(/\s+/)
+      const alias = { vault: 'keycard', vaults: 'keycard', 'key card': 'keycard', 'key cards': 'keycard', keycards: 'keycard', store: 'market', shop: 'market', prices: 'market', koth: 'hill', respawn: 'death', gear: 'items' }
+      const words = (alias[q] || q).split(/\s+/)
+      const near = (a, b) => {
+        const n = a.length <= 3 ? 0 : a.length <= 6 ? 1 : 2
+        if (!n || Math.abs(a.length - b.length) > n) return false
+        let prev = Array.from({ length: b.length + 1 }, (_, j) => j)
+        for (let i = 1; i <= a.length; i++) { const cur = [i]; for (let j = 1; j <= b.length; j++) cur[j] = Math.min(prev[j] + 1, cur[j - 1] + 1, prev[j - 1] + (a[i - 1] === b[j - 1] ? 0 : 1)); prev = cur }
+        return prev[b.length] <= n
+      }
       const hits = list.map((d) => {
         let s = 0
+        const tl = d.t.toLowerCase(), hl = d.h.toLowerCase()
         for (const w of words) {
-          if (d.t.toLowerCase().includes(w)) s += 8
-          if (d.h.toLowerCase().includes(w)) s += 4
+          if (tl.includes(w)) s += 8
+          if (hl.includes(w)) s += 4
           if (d.x.includes(w)) s += 1
-          else if (!d.t.toLowerCase().includes(w) && !d.h.toLowerCase().includes(w)) return { d, s: 0 }
+          else if (!tl.includes(w) && !hl.includes(w)) {
+            const toks = (tl + ' ' + hl).split(/[^a-z0-9]+/)
+            if (toks.some((t) => near(w, t))) s += 3
+            else return { d, s: 0 }
+          }
         }
         return { d, s }
       }).filter((h) => h.s > 0).sort((a, b) => b.s - a.s).slice(0, 7)

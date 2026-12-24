@@ -59,8 +59,8 @@ const CAT_BY_MOD = {
   'More Containers': 'Base building',
   'Dead Signal Base Kit': 'Base building',
   'Raid Charge': 'Raiding',
-  'Modular Vest System': 'Clothing & armour',
-  'Forward Operator Gear': 'Clothing & armour',
+  'Modular Vest System': 'Clothing & armor',
+  'Forward Operator Gear': 'Clothing & armor',
   'Cannabis Plus': 'Farming',
   'Agriculture Core': 'Farming',
 }
@@ -71,7 +71,7 @@ const RULES = [
   ['Vehicles', /(^|_)car(?!rier|go|tridge|bine|rot|ton|pet)|sparkplug|glowplug|radiator|tire|tyre|wheel|headlight|vehicle|engine|chassis|boat|rotor|gyro|truck|offroad|sedan|carkey/],
   ['Farming', /seed|compost|garden|farm|cannabis|weed|hoe\b|soil|lime|fertil|plant|greenhouse/],
   ['Base building', /fence|watchtower|gate|wall|door|hatch|workbench|flag|lock|barbed|camonet|tent|shelter|crate|barrel|storage|safe|cabinet|container|foundation|floor|roof|stair|pillar|ramp|window|bbp/],
-  ['Clothing & armour', /vest|jacket|pants|shirt|boots|shoes|gloves|hat\b|cap\b|helmet|mask|backpack|bag|ghillie|armband|coat|plate|carrier|pouch|holster|belt|hood|bandana|scarf|glasses|sneaker|balaclava|headband|sweater|hoodie|raincoat|poncho/],
+  ['Clothing & armor', /vest|jacket|pants|shirt|boots|shoes|gloves|hat\b|cap\b|helmet|mask|backpack|bag|ghillie|armband|coat|plate|carrier|pouch|holster|belt|hood|bandana|scarf|glasses|sneaker|balaclava|headband|sweater|hoodie|raincoat|poncho/],
   ['Food & cooking', /meat|steak|fillet|fish|apple|banana|pear|plum|tomato|potato|pumpkin|zucchini|pepper|egg|bread|bean|tuna|sardine|spaghetti|rice|honey|jerky|sausage|cheese|milk|soup|cook|sugar|juice|vodka|beer|wine|can\b|food|bait|marmalade|pie|cake|salad|burger|taco|pizza|noodle|dish|stew|meal|water|bottle/],
   ['Tools & materials', /knife|saw|hammer|axe|shovel|pickaxe|screwdriver|wrench|pliers|tape|rope|rag|sewing|repair|kit|lighter|match|torch|flashlight|battery|radio|compass|binocular|stick|stone|fire|wood|log|plank|nail|bone|feather|burlap|strip|wire|metal|sheet|pelt|hook|net|cement|sand|hacksaw|handsaw|tool|spray|canister|leather|case|gas|lizard|headdress|hippack|sack/],
 ]

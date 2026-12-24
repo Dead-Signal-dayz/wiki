@@ -6,7 +6,8 @@ import puppeteer from 'puppeteer-core'
 import { chromePath } from './config.mjs'
 
 const base = process.argv[2] || 'http://127.0.0.1:4173'
-const out = path.resolve('out')
+const out = process.env.OUT_DIR ? path.resolve(process.env.OUT_DIR) : path.resolve('out')
+const basePath = new URL(base).pathname.replace(/\/$/, '')
 let fail = 0
 const ok = (c, m) => { console.log((c ? 'PASS ' : 'FAIL ') + m); if (!c) fail++ }
 
@@ -24,6 +25,7 @@ for (const f of files) {
     n++
     if (u.startsWith('#')) { if (!ids.has(u.slice(1))) bad.push(`${path.relative(out, f)} -> ${u}`); continue }
     let p = u.split('#')[0].split('?')[0]
+    if (basePath && (p === basePath || p.startsWith(basePath + '/'))) p = p.slice(basePath.length) || '/'
     let target = path.join(out, p)
     if (p.endsWith('/')) target = path.join(target, 'index.html')
     if (!fs.existsSync(target)) bad.push(`${path.relative(out, f)} -> ${u}`)
@@ -125,7 +127,7 @@ await mob.close()
       const d = g.getImageData(0, 0, 1, 1).data; return { r: d[0], g: d[1], b: d[2] }
     }
     const sea = (c) => c.g - c.r > 8 && c.r < 48
-    const land = [['Chernogorsk', 6779, 2322], ['Elektrozavodsk', 10287, 1993], ['Berezino', 12372, 9761], ['Novodmitrovsk', 11340, 14391], ['Green vault', 10658, 2355], ['Blue vault', 10157, 5529]]
+    const land = [['Chernogorsk', 6779, 2322], ['Elektrozavodsk', 10287, 1993], ['Berezino', 12372, 9761], ['Novodmitrovsk', 11340, 14391], ['Green keycard room', 10658, 2355], ['Blue keycard room', 10157, 5529]]
     const water = [['open sea south', 7000, 300], ['open sea east', 14900, 5000], ['open sea south-east', 13900, 1200]]
     const bad = []
     for (const [n, x, z] of land) if (sea(await px(x, z))) bad.push(n + ' reads as sea')
@@ -135,25 +137,27 @@ await mob.close()
   ok(lm.length === 0, `map: landmarks line up with the satellite base${lm.length ? ' (' + lm.join('; ') + ')' : ''}`)
   const raw = JSON.stringify(await mp.evaluate(() => window.__map.pts))
   ok(!/koth|crate|stash|barrel|faction|steam|password/i.test(raw), 'map data carries no KOTH, crate, stash or faction points')
+  const doorPins = await mp.evaluate(() => window.__map.pts.filter((p) => p.l === 'vaults'))
+  ok(doorPins.length === 15 && new Set(doorPins.map((p) => p.card)).size === 15 && doorPins.every((p) => p.k === 'vault' && /^[A-Z][a-z]+ keycard room$/.test(p.n) && p.c), 'map: exactly 15 keycard room door pins, one per card color')
   const layers = await mp.$$eval('#map-layers input', (i) => i.map((x) => x.dataset.l))
   ok(layers.length === 5, `map: ${layers.length} layers (${layers.join(', ')})`)
   await mp.$eval('#map-layers input[data-l="vaults"]', (i) => i.click())
-  ok(await mp.evaluate(() => window.__map.on.vaults === false), 'map: unticking Vaults hides the layer')
+  ok(await mp.evaluate(() => window.__map.on.vaults === false), 'map: unticking Keycard rooms hides the layer')
   await mp.$eval('#map-layers input[data-l="vaults"]', (i) => i.click())
   await mp.type('#map-q', 'blue')
-  ok((await mp.$$('#map-results button')).length === 1, 'map: search "blue" finds the Blue Vault')
+  ok((await mp.$$('#map-results button')).length === 1, 'map: search "blue" finds the Blue keycard room')
   await mp.$eval('#map-results button', (b) => b.click())
   await new Promise((r) => setTimeout(r, 400))
-  ok(await mp.$eval('#map-card', (c) => !c.hidden && /Blue Vault/.test(c.textContent) && /blue key card/.test(c.textContent)), 'map: result opens its card')
+  ok(await mp.$eval('#map-card', (c) => !c.hidden && /Blue keycard room/.test(c.textContent) && /blue keycard/.test(c.textContent)), 'map: result opens its card')
   await mp.$eval('.mc-x', (b) => b.click())
   ok(await mp.$eval('#map-card', (c) => c.hidden), 'map: card closes')
-  await mp.evaluate(() => { const m = window.__map; const p = m.pts.find((x) => x.n === 'Red Vault'); m.view.x = p.x; m.view.z = p.z; m.view.s = 0.3 })
+  await mp.evaluate(() => { const m = window.__map; const p = m.pts.find((x) => x.n === 'Red keycard room'); m.view.x = p.x; m.view.z = p.z; m.view.s = 0.3 })
   await mp.mouse.move(10, 10)
-  const pos = await mp.evaluate(() => { const m = window.__map, p = m.pts.find((x) => x.n === 'Red Vault'), r = document.querySelector('#map-view').getBoundingClientRect(); const [sx, sy] = m.toScr(p.x, p.z); return [r.left + sx, r.top + sy] })
+  const pos = await mp.evaluate(() => { const m = window.__map, p = m.pts.find((x) => x.n === 'Red keycard room'), r = document.querySelector('#map-view').getBoundingClientRect(); const [sx, sy] = m.toScr(p.x, p.z); return [r.left + sx, r.top + sy] })
   await mp.mouse.move(pos[0] + 40, pos[1]); await mp.mouse.move(pos[0], pos[1]); await new Promise((r) => setTimeout(r, 150))
   await mp.mouse.click(pos[0], pos[1])
   await new Promise((r) => setTimeout(r, 300))
-  ok(await mp.$eval('#map-card', (c) => !c.hidden && /Red Vault/.test(c.textContent)), 'map: clicking a pin opens its card')
+  ok(await mp.$eval('#map-card', (c) => !c.hidden && /Red keycard room/.test(c.textContent)), 'map: clicking a pin opens its card')
   await mp.close()
   const mm = await browser.newPage()
   await mm.setViewport({ width: 390, height: 844, isMobile: true, hasTouch: true })

@@ -12,7 +12,7 @@
     t = String(t).replace(/\s+x\d+$/, '').trim()
     if (OVERRIDE[t]) return OVERRIDE[t]
     let m
-    if ((m = t.match(/^MrNewb_RFIDCard_(\w+)$/i))) return m[1] + ' key card'
+    if ((m = t.match(/^MrNewb_RFIDCard_(\w+)$/i))) return m[1] + ' keycard'
     if ((m = t.match(/^MrNewb_KeyCrate_(\w+)$/i))) return m[1] + ' key crate'
     if ((m = t.match(/^MrNewb_Key_(\w+)$/i))) return m[1] + ' key'
     if ((m = t.match(/^MrNewb_Crate_(\w+)$/i))) return m[1] + ' crate'

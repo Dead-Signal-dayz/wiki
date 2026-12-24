@@ -6,7 +6,7 @@ import path from 'node:path'
 import { fileURLToPath } from 'node:url'
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..')
-const out = path.join(root, 'out')
+const out = process.env.OUT_DIR ? path.resolve(process.env.OUT_DIR) : path.join(root, 'out')
 const base = (process.env.BASE_PATH || '').replace(/\/$/, '')
 const siteUrl = (process.env.SITE_URL || '').replace(/\/$/, '')
 

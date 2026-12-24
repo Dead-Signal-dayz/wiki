@@ -1,4 +1,4 @@
-// Dead Signal map: dependency-free pan/zoom canvas. World units are metres, 0..15360, x east, z north.
+// Dead Signal map: dependency-free pan/zoom canvas. World units are meters, 0..15360, x east, z north.
 ;(function () {
   const $ = (s) => document.querySelector(s)
   const view = $('#map-view'), cv = $('#map-cv'), ctx = cv.getContext('2d')
@@ -6,33 +6,29 @@
   const base = (document.body.dataset.base || '').replace(/\/$/, '')
   const SIZE = 15360
   const KIND = {
-    vehicles: { label: 'Vehicle trader', glyph: 'car', d: 'Buy and sell cars and trucks here.', tip: 'Sell your loot at a trader hub first so you arrive with money. How prices work is on the Market page.', link: ['market', 'Market'] },
-    boats: { label: 'Boat trader', glyph: 'boat', d: 'Boats are sold here.', tip: 'Boats are the way out to the water. Plan your fuel before you leave the shore.', link: ['market', 'Market'] },
-    air: { label: 'Aircraft trader', glyph: 'plane', d: 'Aircraft are sold here.', tip: 'Aircraft are an expensive buy, so build up money from loot and quests first.', link: ['market', 'Market'] },
+    vehicles: { label: 'Car trader', glyph: 'car', d: 'Cars and trucks are sold here, and it is the only place that sells them.', tip: 'Sell your loot at a trader hub first so you arrive with money. How prices work is on the Market page.', link: ['market', 'Market'] },
+    air: { label: 'Helicopter trader', glyph: 'heli', d: 'Helicopters are sold here, and it is the only place that sells them.', tip: 'Helicopters are an expensive buy, so build up money from loot and quests first.', link: ['market', 'Market'] },
     heli: { label: 'Helicopter pickup', glyph: 'heli', d: 'A helicopter ride to the traders starts here.', tip: 'Stand on the pad and wait out the countdown. Moving off the pad stops the ride.' },
-    portal: { label: 'Portal to the mainland', glyph: 'portal', d: 'The way back to the mainland from the ship.', tip: 'It is the quickest way off the ship when you are done at the traders.' },
-    vault: { label: 'Vault door', glyph: 'vault', d: 'A locked vault door.', tip: 'Bring the matching key card. Cards drop from key crates, so read the Key cards page first.', link: ['keycards', 'Key cards and vaults'] },
+    vault: { label: 'Keycard room door', glyph: 'vault', d: 'A locked keycard room door.', tip: 'Bring the matching keycard. Cards drop from key crates, so read the Keycard rooms page first.', link: ['keycards', 'Keycard rooms'] },
     npc: { label: 'Quest giver', glyph: 'npc', d: 'Talk to them to see what they need.', tip: 'Quests reward gear and items. Keep anything with a BARTER label for hand-ins.', link: ['quests', 'Quests'] },
     board: { label: 'Quest board', glyph: 'board', d: 'The dispatch board lists the jobs on offer.', tip: 'Check it each time you pass, jobs change.', link: ['quests', 'Quests'] },
   }
   const GLYPH = {
     car: 'M3 15v-4l2-4h10l2 4h2v4h-2a2 2 0 0 1-4 0H9a2 2 0 0 1-4 0zM6.5 11h9l-1-2h-7z',
-    boat: 'M2 14h20l-3 5H5zM11 3v9H5zM13 5l6 7h-6z',
     plane: 'M12 2l2 7 8 4v2l-8-2v5l3 2v1l-5-1-5 1v-1l3-2v-5l-8 2v-2l8-4z',
     heli: 'M3 5h18v2H13v3h4a3 3 0 0 1 3 3v3h-9a3 3 0 0 1-3-3v-1H7l-2 2H3v-3l2-2h3a3 3 0 0 1 3-2V7H3z',
-    portal: 'M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zm0 4a5 5 0 1 1 0 10 5 5 0 0 1 0-10z',
     vault: 'M6 10V8a6 6 0 0 1 12 0v2h2v11H4V10zm2 0h8V8a4 4 0 0 0-8 0z',
     npc: 'M4 4h16v12H9l-5 4zM8 8v2h8V8z',
     board: 'M4 3h16v18H4zM7 7v2h10V7zm0 4v2h10v-2zm0 4v2h6v-2z',
   }
   const paths = {}
   for (const k in GLYPH) paths[k] = new Path2D(GLYPH[k])
-  const VC = { green: '#22c55e', blue: '#3b82f6', black: '#a1a1aa', red: '#ef4444', purple: '#a855f7' }
+  const VC = { green: '#22c55e', blue: '#3b82f6', red: '#ef4444', black: '#a1a1aa', purple: '#a855f7', orange: '#f97316', yellow: '#facc15', olive: '#7a8450', brown: '#92602f', pink: '#ec4899', cyan: '#22d3ee', grey: '#9ca3af', tan: '#d2b48c', gold: '#d4a017', white: '#f4f4f5' }
   const COL = { places: '#4ade80', quests: '#c084fc', vaults: '#fafafa' }
 
   let data, items = {}, tiles = {}, pts = [], zones = [], towns = [], on = {}, hot = null, openId = null
   let W = 0, H = 0, dpr = 1
-  const v = { x: SIZE / 2, z: SIZE / 2, s: 0.04 } // centre in metres, pixels per metre
+  const v = { x: SIZE / 2, z: SIZE / 2, s: 0.04 } // center in meters, pixels per meter
   const minS = () => Math.max(W, H) / SIZE * 0.6, maxS = 1.1
 
   const toScr = (x, z) => [(x - v.x) * v.s + W / 2, H / 2 - (z - v.z) * v.s]
@@ -78,7 +74,7 @@
   function drawGrid() {
     const step = v.s * 1000 > 70 ? 1000 : v.s * 5000 > 70 ? 5000 : 10000
     ctx.lineWidth = 1; ctx.strokeStyle = 'rgba(250,250,250,0.06)'; ctx.fillStyle = 'rgba(161,161,170,0.8)'
-    ctx.font = '11px "IBM Plex Mono", monospace'; ctx.textBaseline = 'top'; ctx.textAlign = 'left'
+    ctx.font = '11px "Source Sans 3", sans-serif'; ctx.textBaseline = 'top'; ctx.textAlign = 'left'
     ctx.beginPath()
     for (let g = 0; g <= SIZE; g += step) {
       const [sx] = toScr(g, 0), [, sy] = toScr(0, g)
@@ -104,7 +100,7 @@
         ctx.closePath(); ctx.fillStyle = 'rgba(74,222,128,0.10)'; ctx.fill()
         ctx.setLineDash([6, 5]); ctx.lineWidth = 1.5; ctx.strokeStyle = 'rgba(74,222,128,0.85)'; ctx.stroke(); ctx.setLineDash([])
         const [lx, ly] = toScr(z.x, z.z)
-        ctx.font = '600 12.5px "Atkinson Hyperlegible", sans-serif'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'
+        ctx.font = '600 12.5px "Source Sans 3", sans-serif'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'
         ctx.lineWidth = 3; ctx.strokeStyle = 'rgba(9,9,11,0.85)'; ctx.strokeText(z.n, lx, ly)
         ctx.fillStyle = '#86efac'; ctx.fillText(z.n, lx, ly)
         continue
@@ -129,7 +125,7 @@
       const [sx, sy] = toScr(t.x, t.z)
       if (sx < -40 || sy < -20 || sx > W + 40 || sy > H + 20) continue
       const fs = lvl === 0 ? 14 : lvl === 1 ? 12.5 : 11.5
-      ctx.font = `${lvl < 2 ? 600 : 400} ${fs}px "Atkinson Hyperlegible", sans-serif`
+      ctx.font = `${lvl < 2 ? 600 : 400} ${fs}px "Source Sans 3", sans-serif`
       const w = ctx.measureText(t.n).width + 6
       const box = [sx - w / 2, sy - 9, sx + w / 2, sy + 9]
       if (placed.some((b) => box[0] < b[2] && box[2] > b[0] && box[1] < b[3] && box[3] > b[1])) continue
@@ -165,7 +161,7 @@
       ctx.fillStyle = '#09090b'; ctx.fill()
       ctx.lineWidth = isHot ? 3 : 2; ctx.strokeStyle = col; ctx.stroke()
       if (g.group.length > 1) {
-        ctx.fillStyle = col; ctx.font = '700 12px "IBM Plex Mono", monospace'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'
+        ctx.fillStyle = col; ctx.font = '700 12px "Source Sans 3", sans-serif'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'
         ctx.fillText(String(g.group.length), g.sx, g.sy + 0.5)
       } else {
         ctx.save(); ctx.translate(g.sx - 7, g.sy - 7); ctx.scale(14 / 24, 14 / 24); ctx.fillStyle = col; ctx.fill(paths[KIND[p.k].glyph]); ctx.restore()
@@ -173,7 +169,7 @@
     }
     // labels for single pins when zoomed in enough
     if (v.s > 0.05) {
-      ctx.font = '600 12px "Atkinson Hyperlegible", sans-serif'; ctx.textAlign = 'left'; ctx.textBaseline = 'middle'
+      ctx.font = '600 12px "Source Sans 3", sans-serif'; ctx.textAlign = 'left'; ctx.textBaseline = 'middle'
       for (const g of drawn) {
         if (g.group.length > 1) continue
         const p = g.group[0]
@@ -270,9 +266,9 @@
     let name = p.n, kindLabel = K.label, d = K.d, tip = K.tip, img = ''
     if (p.k === 'vault') {
       const c = p.card[0].toUpperCase() + p.card.slice(1)
-      d = `${c} vault door. It opens with a ${p.card} key card.`
+      d = `${c} keycard room door. It opens with a ${p.card} keycard.`
       const f = items['mrnewb_rfidcard_' + p.card]
-      if (f) img = `<img class="mc-img" src="${base}/img/items/${f}-s.webp" width="64" height="64" alt="${c} key card">`
+      if (f) img = `<img class="mc-img" src="${base}/img/items/${f}-s.webp" width="64" height="64" alt="${c} keycard">`
     }
     if (p.k === 'npc' && p.job) kindLabel = 'Quest giver, ' + p.job.toLowerCase()
     if (p.k === 'npc' && p.job) name = p.n

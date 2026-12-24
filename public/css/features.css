@@ -42,7 +42,7 @@
 .lk-head .ico { width: 96px; height: 96px; }
 .lk-name { font-family: var(--display); font-stretch: 108%; font-weight: 700; font-size: clamp(1.7rem, 3.4vw, 2.4rem); color: var(--ink); margin: 0; line-height: 1.1; border: 0; padding: 0; }
 .lk-code { margin: 0.35rem 0; display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem; color: var(--muted); }
-.copy { font-family: var(--mono); font-size: 0.75rem; color: var(--muted); background: none; border: 1px solid var(--line-2); border-radius: 6px; padding: 0.3rem 0.6rem; cursor: pointer; min-height: 2rem; }
+.copy { font-family: var(--mono); font-size: 0.75rem; color: var(--muted); background: none; border: 1px solid var(--line-2); border-radius: 6px; padding: 0.3rem 0.6rem; cursor: pointer; min-height: 2.25rem; }
 .copy:hover { color: var(--signal-2); border-color: var(--signal-line); }
 .lk-price { margin: 0.2rem 0; color: var(--ink-2); }
 .lk-price span { font-family: var(--mono); font-size: 0.74rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); margin-right: 0.4rem; }

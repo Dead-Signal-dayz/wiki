@@ -8,8 +8,8 @@ import { chromePath } from './config.mjs'
 const base = process.argv[2]?.startsWith('http') ? process.argv[2] : 'http://127.0.0.1:4173'
 const chrome = chromePath()
 const jsonOut = process.argv.includes('--json') ? process.argv[process.argv.indexOf('--json') + 1] : null
-const pages = JSON.parse(fs.readFileSync('out/search.json', 'utf8')).map((p) => p.u.replace(/^.*?(\/[^/]*\/?)$/, '$1')).filter(Boolean)
-const urls = ['/', ...new Set(JSON.parse(fs.readFileSync('out/search.json', 'utf8')).map((p) => new URL(p.u, base).pathname))].filter((u, i, a) => a.indexOf(u) === i)
+const pages = JSON.parse(fs.readFileSync((process.env.OUT_DIR || 'out') + '/search.json', 'utf8')).map((p) => p.u.replace(/^.*?(\/[^/]*\/?)$/, '$1')).filter(Boolean)
+const urls = ['/', ...new Set(JSON.parse(fs.readFileSync((process.env.OUT_DIR || 'out') + '/search.json', 'utf8')).map((p) => new URL(p.u, base).pathname))].filter((u, i, a) => a.indexOf(u) === i)
 const sizes = [['phone', 390, 844], ['tablet', 820, 1180], ['desk', 1440, 900], ['wide', 2560, 1300]]
 const browser = await puppeteer.launch({ executablePath: chrome, headless: true, args: ['--no-sandbox'] })
 const rows = []

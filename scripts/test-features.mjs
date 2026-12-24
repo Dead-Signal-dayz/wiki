@@ -193,7 +193,7 @@ export async function runFeatureTests({ browser, base, ok }) {
     ok(tools.length === 6, `home: ${tools.length} tool links`)
     const tips = await p.$eval('[data-tip]', (e) => JSON.parse(e.dataset.tips))
     ok(tips.length >= 20 && new Set(tips).size === tips.length, `home: ${tips.length} distinct tips`)
-    ok(tips.some((t) => /White card opens only the White vault door/.test(t)), 'home: tip says the White card opens only its own vault door')
+    ok(tips.some((t) => /White included, opens only its own keycard room door/.test(t)), 'home: tip says every keycard, White included, opens only its own keycard room door')
     await p.close()
   }
 
