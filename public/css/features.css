@@ -126,6 +126,17 @@
 .pn-kind.new { color: var(--signal-2); border-color: var(--signal-line); background: var(--signal-dim); }
 .pn-kind.fixed { color: var(--ink); }
 
+/* story chapters: previous and next */
+.chapnav { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin: 3rem 0 1rem; }
+.chapnav a { display: grid; gap: 0.15rem; padding: 0.9rem 1.1rem; border: 1px solid var(--line-2); border-radius: var(--r); background: var(--panel); text-decoration: none; }
+.chapnav a:hover { border-color: var(--signal-line); }
+.chapnav a[rel="next"] { text-align: right; }
+.chapnav span { color: var(--muted); font-size: 0.92rem; }
+.chapnav b { color: var(--ink); font-family: var(--display); font-stretch: 106%; font-weight: 650; }
+.prose .toolnav { padding: 0; }
+.prose .toolnav li { margin: 0; }
+.byline { color: var(--muted); font-size: 0.95rem; }
+
 /* home: tip and tool links */
 .toolsrow { max-width: var(--wrap); margin: 0 auto; padding: 2.5rem var(--gutter) 0; display: grid; grid-template-columns: minmax(0, 22rem) minmax(0, 1fr); gap: 2rem; align-items: start; }
 .tip { border: 1px dashed var(--line-2); border-radius: 8px; padding: 1.1rem 1.2rem 1.2rem; background: var(--panel); }

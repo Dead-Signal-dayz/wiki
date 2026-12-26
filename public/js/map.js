@@ -6,9 +6,9 @@
   const base = (document.body.dataset.base || '').replace(/\/$/, '')
   const SIZE = 15360
   const KIND = {
-    vehicles: { label: 'Car trader', glyph: 'car', d: 'Cars and trucks are sold here, and it is the only place that sells them.', tip: 'Sell your loot at a trader hub first so you arrive with money. How prices work is on the Market page.', link: ['market', 'Market'] },
+    vehicles: { label: 'Vehicle trader', glyph: 'car', d: 'Cars and helicopters are sold here, and it is the only place that sells them. It is not a safe zone.', tip: 'Sell your loot on the market ship first so you arrive with money, and look around before you walk in.', link: ['market', 'Market'] },
     air: { label: 'Helicopter trader', glyph: 'heli', d: 'Helicopters are sold here, and it is the only place that sells them.', tip: 'Helicopters are an expensive buy, so build up money from loot and quests first.', link: ['market', 'Market'] },
-    heli: { label: 'Helicopter pickup', glyph: 'heli', d: 'A helicopter ride to the traders starts here.', tip: 'Stand on the pad and wait out the countdown. Moving off the pad stops the ride.' },
+    heli: { label: 'Helicopter pickup', glyph: 'heli', d: 'A helicopter ride to the market ship starts here.', tip: 'Stand in the green smoke and wait out the countdown. Moving away stops the ride. On the ship, the purple smoke on the top deck takes you to the traders.' },
     vault: { label: 'Keycard room door', glyph: 'vault', d: 'A locked keycard room door.', tip: 'Bring the matching keycard. Cards drop from key crates, so read the Keycard rooms page first.', link: ['keycards', 'Keycard rooms'] },
     npc: { label: 'Quest giver', glyph: 'npc', d: 'Talk to them to see what they need.', tip: 'Quests reward gear and items. Keep anything with a BARTER label for hand-ins.', link: ['quests', 'Quests'] },
     board: { label: 'Quest board', glyph: 'board', d: 'The dispatch board lists the jobs on offer.', tip: 'Check it each time you pass, jobs change.', link: ['quests', 'Quests'] },

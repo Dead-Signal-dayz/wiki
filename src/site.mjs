@@ -18,12 +18,16 @@ export const STATIONS = [
   { key: 'credits', label: 'Credits', href: 'credits/', fq: '104.2', at: 94, blurb: 'The people whose work this server stands on.' },
 ]
 
+// Story chapters in reading order. The text is in lore.mjs.
+export const LORE = ['lore', 'lore-prologue', 'lore-before', 'lore-outbreak', 'lore-after', 'lore-closed-coast', 'lore-places', 'lore-groups', 'lore-people', 'lore-papers']
+
 // Sidebar groups.
 export const NAV = [
   { title: 'Start here', pages: ['getting-started', 'server-info', 'survival', 'food', 'death-respawn'] },
   { title: 'Make things', pages: ['recipes', 'combining'] },
-  { title: 'Take and hold', pages: ['raiding', 'keycards', 'koth', 'factions'] },
+  { title: 'Take and hold', pages: ['raiding', 'keycards', 'labs', 'research-facility', 'koth', 'factions'] },
   { title: 'The world', pages: ['map', 'events', 'hunting', 'quests', 'market', 'rarity'] },
+  { title: 'The story', pages: LORE },
   { title: 'More', pages: ['discord', 'faq', 'credits'] },
 ]
 
@@ -85,9 +89,10 @@ const A_HERO = { f: 'b-hero', alt: 'A rusted radio mast on a hill under an overc
 Object.assign(ART, {
   'getting-started': A_START, 'server-info': A_START, 'death-respawn': A_START, survival: A_START, food: A_START, hunting: A_START, factions: A_START,
   recipes: A_MARKET, combining: A_MARKET, market: A_MARKET,
-  raiding: A_KEYS, keycards: A_KEYS,
+  raiding: A_KEYS, keycards: A_KEYS, labs: A_KEYS, 'research-facility': A_KEYS,
   koth: A_EVENTS, events: A_EVENTS,
   map: A_MAP, quests: A_MAP,
   rarity: A_RARITY,
+  lore: A_HERO, 'lore-prologue': A_HERO, 'lore-before': A_KEYS, 'lore-outbreak': A_START, 'lore-after': A_START, 'lore-closed-coast': A_HERO, 'lore-places': A_MAP, 'lore-groups': A_MARKET, 'lore-people': A_START, 'lore-papers': A_MAP,
   discord: A_HERO, faq: A_HERO, credits: A_HERO,
 })

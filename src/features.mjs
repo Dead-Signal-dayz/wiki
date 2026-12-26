@@ -47,8 +47,11 @@ const TIPS = [
   'Logging out puts you to sleep and starts a countdown, so leaving mid-fight is not free.',
   'Buried barrels are all over the map. Dig one up with a shovel.',
   'Check the rarity color before you sell. Blue and above is worth a second look.',
-  'Trader hubs are safe zones. Nobody can plant a charge or breach a door inside one.',
-  'Restart warnings show at 20, 15, 10 and 5 minutes, then every minute for the last five.',
+  'The traders are in the market hall. Stand in the purple smoke on the top deck of the market ship to get there.',
+  'The market ship and its market hall are the only safe place. The vehicle shop at Krasnostav is not one.',
+  'The Research Facility opens by itself every two and a half hours for 30 minutes. Floor 1 needs no keycard then.',
+  'Every underground lab has one main power switch, a wall lever with a red lamp over it. Bring a flashlight to find it.',
+  'The server restarts four hours after it last started. Warnings show at 20, 15, 10 and 5 minutes, then every minute for the last five.',
   'A wrong keycard is refused and stays with you. The right one is used up.',
   'There are 15 colored keycards, each opening its own keycard room. Green, Blue, Red, Black and Purple also chain: each room gives the next card.',
   'Every keycard, White included, opens only its own keycard room door.',
@@ -68,7 +71,7 @@ const TOOLS = [
   ['raid-calculator/', 'Raid calculator', 'Charges, time and raw parts for the doors you want open.'],
   ['prices/', 'Trader prices', 'Search every item traders handle, by name or category.'],
   ['mining/', 'Mining and forging', 'Veins, the smelter, the anvil, and a planner for ore and fuel.'],
-  ['checklist/', 'New here checklist', 'The first hour and the welcome quests, ticked off on this device.'],
+  ['checklist/', 'New here checklist', 'The first hour and the first quests, ticked off on this device.'],
   ['changelog/', 'Patch notes', 'What changed on the server, in plain words.'],
 ]
 
@@ -78,18 +81,17 @@ const CHECK = [
     ['inv', 'Open your inventory and see what fits where. Vests and pouches are made to fit each other.'],
     ['food', 'Find water and food. Cook what you find.'],
     ['colours', 'Learn the rarity colors. <a href="@/rarity/">Rarity tiers</a>.'],
-    ['trader', 'Visit a trader in a safe zone and sell something. <a href="@/market/">Market</a>, <a href="@/prices/">trader prices</a>.'],
+    ['trader', 'Take a Trader Extract helicopter to the market ship, step into the purple smoke on the top deck and sell something in the market hall. <a href="@/market/">Market</a>, <a href="@/prices/">trader prices</a>.'],
     ['bench', 'Look up something you picked up on the <a href="@/recipes/">recipe bench</a> or in <a href="@/items/">item lookup</a>.'],
   ]],
-  ['Welcome quests', [
-    ['q101', '<b>Still Listening.</b> Take the radio page from the ship to Pavel at his camp on the mainland.'],
-    ['q102', '<b>What People Left Behind.</b> Bring five sheets of paper.'],
-    ['q103', '<b>Dead Batteries.</b> Bring two 9V batteries, duct tape and an electronics repair kit to Crowley on the flight deck.'],
-    ['q104', '<b>Night Shift.</b> Kill fifteen infected.'],
-    ['q105', '<b>The Southern Voice.</b> Reach Balota airfield and stand in the green smoke by the helicopter.'],
-    ['q106', '<b>Triangulation.</b> Visit the helicopters in the central fields and the north west airfield, then go to Pavel.'],
-    ['q107', '<b>The Buried Crate.</b> Dig up the crate marked on your map. You are given the shovel.'],
-    ['q108', '<b>Someone Is Listening.</b> Reach the north east helicopter, then return to Crowley.'],
+  ['First quests', [
+    ['q901', '<b>Welcome to Dead Signal.</b> Ride a helicopter to the ship and find Ed on the deck.'],
+    ['q902', '<b>Meet the Radio Operator.</b> Talk to Crowley on the ship.'],
+    ['q1101', '<b>Someone Still Listening.</b> Talk to Gauge. Bring Sofia a 9V battery and duct tape.'],
+    ['q1102', '<b>Weather Report.</b> Sofia wants a notebook from a lighthouse.'],
+    ['q1103', '<b>The Missing Courier.</b> Gauge is looking for a satchel.'],
+    ['q1104', '<b>Inventory Discrepancy.</b> Moth is missing a tag.'],
+    ['q1105', '<b>A Doctor\'s Request.</b> Bring Dr. Petrenko the medical supplies she asks for. That is the end of chapter 1.'],
   ]],
   ['Then build', [
     ['base', 'Read <a href="@/raiding/">Raiding</a> before you pick a spot. Doors are the weak point.'],
@@ -101,8 +103,46 @@ const CHECK = [
 
 // ---------- patch notes ----------
 const NOTES = [
-  ['Coming soon', [
-    ['Soon', 'The Black Market trader, a vendor who walks the map and stays about 30 minutes at each stop. It is built but switched off while the team tests it.'],
+  ['December 25, 2026', [
+    ['Changed', 'The server now restarts four hours after it last started, not at fixed clock times. The warnings on your screen count down to the real restart. See <a href="@/server-info/">Server info</a>.'],
+    ['New', 'A story in eight chapters, based on Ted\'s lore, with seven new people to meet. It replaces the old radio chain. The errands from Carl, Christian and Stretch are still here. See <a href="@/quests/">Quests</a>.'],
+    ['New', 'The traders moved to a new market hall. Stand in the purple smoke on the top deck of the market ship to get there. See <a href="@/market/">Market</a>.'],
+    ['New', 'The top deck of the market ship is a community center now, with a well, a soup kitchen, a garden and a fire ring.'],
+    ['New', 'The Black Market. He pays more than the other traders, above all for high-end guns. He has no safe zone and no map marker. See <a href="@/market/">Market</a>.'],
+    ['New', 'A rain catcher you can craft for clean water at your base, made by Crowley (gononono). See <a href="@/survival/">Survival and crafting</a>.'],
+    ['New', 'The labs have a voice. It speaks over the speakers when someone comes in and when the power is switched on. See <a href="@/labs/">Underground labs</a>.'],
+    ['Changed', 'Paragon vests and helmets no longer make you immune to knockouts, and they wear out much sooner. They stop as much bullet damage as before. Paragon pants, jackets and boots wear out sooner too. See <a href="@/survival/">Survival and crafting</a>.'],
+    ['Changed', 'The Gevar, MAR10, Kivaari, AS50, GM6 Lynx, ASh-12 and one PKP fire more slowly, and 12.7x55 rounds do less damage.'],
+    ['Changed', 'Rounds of the same kind now hit alike. The AWM and .300 Blackout hit harder, and both MP7s do the same damage.'],
+    ['Changed', 'Guns that hardly kicked on full auto climb more now, among them the RPK-16, U100, P90, AEK-545, AK5C and SG550.'],
+    ['Changed', 'FOG bump helmets protect a little better, and Drippy Sneakers wear out like other shoes.'],
+    ['Changed', 'The radio station on the beach was rebuilt. You can walk in from the shore now, or land a boat at one of its two slips.'],
+    ['New', 'The story of Dead Signal, written by Ted, is on this wiki. Read the one-minute version or all nine chapters, without spoilers. See <a href="@/lore/">The story</a>.'],
+    ['New', 'The Research Facility gate is sealed now and takes a keycard. There are three: one for each floor, and the floor 3 card is the rarest. See <a href="@/research-facility/">Research Facility</a>.'],
+    ['New', 'Every two and a half hours the Research Facility opens by itself for 30 minutes. Floor 1 is free during that time, and the server announces it.'],
+    ['New', 'The Oil Rig Storage Keycard. It opens the keycard room on the oil rig. The Black card no longer does. See <a href="@/keycards/">Keycard rooms</a>.'],
+    ['New', 'A second way into Object 61, behind a Black keycard door. Where? Go and look.'],
+    ['New', 'Three more underground labs: Cold Stack, Ward Nine and Black Depot. They join Object 61. Each has five keycard doors, a final vault behind a Purple card and several ways out. See <a href="@/labs/">Underground labs</a>.'],
+    ['New', 'The labs start dark, with only red emergency lamps. One main power switch in each lab turns the lights on for everybody.'],
+    ['New', 'The oil rig has an upper floor with crew quarters and a mezzanine, more stairs, more cover, more loot and one more guard.'],
+    ['Changed', 'The labs and the Research Facility have new cell doors that never lock, and the labs have new railings, gates and blast doors. See <a href="@/labs/">Underground labs</a>.'],
+    ['Changed', 'The labs, the Research Facility, Relay Bunker K-7 and the Yellow Halls moved to a place of their own, so you no longer hear infected walking overhead. The ways in are the same.'],
+    ['Changed', 'Supply crates, field supply crates and relay caches open with one press. No more long hold.'],
+    ['Changed', 'Starter clothing is now called Freshie.'],
+    ['Fixed', 'Chests in the Research Facility no longer pile up on top of each other after a restart.'],
+    ['Fixed', 'Flickering surfaces in the labs and the Research Facility.'],
+    ['Changed', 'Cars and helicopters are now sold in one place, the hangar at the Krasnostav airstrip. The Green Mountain car trader is gone.'],
+    ['Changed', 'Krasnostav and Green Mountain are no longer safe zones. The market ship is the only one left. Watch your back when you buy a vehicle.'],
+    ['Changed', 'You now choose from four towns when you spawn: Berezino, Solnichniy, Elektrozavodsk and Chernogorsk.'],
+    ['Changed', 'Shorter names on the map for the helicopters to the ship: Trader Extract - NWAF, NEF, CF and Balota.'],
+  ]],
+  ['December 24, 2026', [
+    ['New', 'Relay Bunker K-7 and the Yellow Halls, two more places to find behind a ring. See <a href="@/labs/">Underground labs</a>.'],
+    ['New', 'Object 61, a three-floor underground lab. See <a href="@/labs/">Underground labs</a>.'],
+    ['Changed', 'Raid charges have new models, so you can tell each kind apart at a glance. How they work has not changed. See <a href="@/raiding/">Raiding</a>.'],
+    ['Changed', 'Days are about a third longer and nights are half as long.'],
+    ['Changed', 'Messages show as cards in the top left corner, and the Leaderboard in the Hub has a new look.'],
+    ['Fixed', 'Guns found in crates now come with a magazine.'],
   ]],
   ['December 23, 2026', [
     ['New', 'Boss monsters. Eight of the fourteen boss spots now hold creatures: the Pahen Monstr, the Branch Monster, the Butcher, the Astronaut, a Cosmonaut and a zombie bear. See <a href="@/events/">Events</a>.'],
@@ -116,7 +156,7 @@ const NOTES = [
     ['New', 'Traders now buy almost every item you can carry. Most of the new buyers are sell-only, so you can cash in what you find without the shop selling it back.'],
     ['Changed', 'Traders pay more. Traders now pay 72 percent of the buy price instead of 45, which is about 60 percent more per sale, and quest cash went up by the same amount, so the secure case upgrades come sooner. Cars, boats, helicopters, vehicle parts, night vision, raid charges and the very expensive guns still pay what they did. See <a href="@/market/">Market</a>.'],
     ['Changed', 'Traders keep only basic food and water for sale. Meat and fish sell to the Hunter only, and the price drops as you sell. See <a href="@/food/">Food and water</a>.'],
-    ['Changed', 'The server restarts every six hours, at 00:00, 06:00, 12:00 and 18:00 server time (US Eastern). A backup is taken first. See <a href="@/server-info/">Server info</a>.'],
+    ['Changed', 'The restart schedule changed. For how it works now, see <a href="@/server-info/">Server info</a>.'],
     ['Changed', 'One territory per player, groups of up to six, and no building close to a keycard room door.'],
     ['Changed', 'Nights are darker. Bring a light.'],
     ['Changed', 'Loot was rebalanced. Many more items now turn up in crates and house boxes, the rarest crates are worth opening again, and the ambushed convoy crate no longer hands out launchers. Chainmail leggings are now Rare. Pelts have rarity colors.'],
@@ -180,7 +220,7 @@ ${note('How it is counted', `<p>A light charge is worth 1 point and a heavy one 
     desc: 'Search the Dead Signal trader price table by item name or category. Prices move with stock, so each row shows a low and a high.',
     body: `
 <h1>Trader prices</h1>
-<p class="lede">Every item traders handle. Each price is a range, because it moves with stock: low when plentiful, high when scarce.</p>
+<p class="lede">Every item traders handle. Each price is a range, because it moves with stock: low when plentiful, high when scarce. The Black Market sets its own prices.</p>
 <div class="prices">
   <form class="pr-ctl" onsubmit="return false" aria-label="Price filters">
     <div><label for="pr-q">Search</label><input id="pr-q" type="search" placeholder="Magazine, vest, wrench" autocomplete="off"></div>
@@ -251,10 +291,10 @@ ${note('Numbers can change', `<p>These come from the server settings now. If som
   // ----- checklist -----
   add({
     slug: 'checklist', title: 'New here checklist', nav: 'New here checklist', fq: '88.7', station: 'start', scripts: ['checklist.js'],
-    desc: 'A tick-off list for your first hour on Dead Signal and the welcome quest chain. Progress stays on your device.',
+    desc: 'A tick-off list for your first hour on Dead Signal and the first quests. Progress stays on your device.',
     body: `
 <h1>New here checklist</h1>
-<p class="lede">The first hour, the welcome quests and your first base, in the order that goes well. Ticks stay on this device.</p>
+<p class="lede">The first hour, the first quests and your first base, in the order that goes well. Ticks stay on this device.</p>
 <div class="ck-top"><div class="ck-bar" id="ck-bar" role="progressbar" aria-label="Checklist progress" aria-valuemin="0" aria-valuemax="${CHECK.reduce((n, g) => n + g[1].length, 0)}" aria-valuenow="0"><i></i></div><p id="ck-count">0 done</p><button type="button" class="btn ghost sm" id="ck-reset">Clear ticks</button>${printBtn}</div>
 ${CHECK.map(([title, items]) => `<section class="ck-group"><h2>${esc(title)} <span class="n ck-n"></span></h2><ul class="ck">${items.map(([id, html]) => `<li><label><input type="checkbox" id="ck-${id}"><span>${html}</span></label></li>`).join('')}</ul></section>`).join('')}
 ${note('About the quests', '<p>Quest text can change when the server updates. Rewards are left out on purpose, so the page stays right longer.</p>')}`,

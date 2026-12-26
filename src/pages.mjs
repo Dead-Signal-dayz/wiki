@@ -3,6 +3,7 @@ import path from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { SITE, STATIONS, TIERS, CARDS, tierChip, note, soon, table, esc } from './site.mjs'
 import { nice } from './names.mjs'
+import { addLorePages } from './lore.mjs'
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..')
 const recipes = JSON.parse(fs.readFileSync(path.join(root, 'data', 'recipes.json'), 'utf8'))
@@ -110,6 +111,7 @@ add({
   <div class="b prose">
     <p><strong>Charges break doors, gates, hatches and windows.</strong> Walls, floors and roofs cannot be breached at all, so put your effort into the doors. See <a href="@/raiding/">Raiding</a>.</p>
     <p><strong>Cards open doors.</strong> 15 colored keycards, each opening its own keycard room. Five of them also form a chain, Green to Blue to Red to Black to Purple. Thirty crates hide in buildings around the map and want a color key. See <a href="@/keycards/">Keycard rooms</a>.</p>
+    <p><strong>There are labs under the map.</strong> Four of them, dark until somebody finds the power switch. See <a href="@/labs/">Underground labs</a>.</p>
     <p><strong>Search by name.</strong> Type "plank" into the recipe bench and it lists every recipe that uses planks.</p>
     <div class="btns"><a class="btn" href="${SITE.discord}" rel="noopener">Join the Discord</a><a class="btn ghost" href="@/faq/">Read the FAQ</a></div>
   </div>
@@ -122,7 +124,7 @@ add({
   title: 'Getting started',
   nav: 'Getting started',
   fq: '88.1',
-  desc: 'Your first hour on Dead Signal: spawning, starter gear, quests, traders and safe zones.',
+  desc: 'Your first hour on Dead Signal: choosing a spawn town, starter gear, quests, traders and the safe zone.',
   station: 'start',
   body: `
 <h1>Getting started</h1>
@@ -132,27 +134,37 @@ add({
 <p>Join the ${discord} first. The pinned messages there have the current connection details, so this page does not copy them and risk going stale. Dead Signal is a PvPvE server: you fight other players and the computer-run threats at the same time, so expect company you did not invite.</p>
 <p>Once you are in, <a href="@/discord/">link your Discord account</a> so your roles follow you into the game.</p>
 
+<h2>Where you spawn</h2>
+<p>You choose a town: <strong>Berezino</strong>, <strong>Solnichniy</strong>, <strong>Elektrozavodsk</strong> or <strong>Chernogorsk</strong>. All four are on the coast, and each has several spawn spots, so you will not always start on the same street. Playing with friends? Agree on a town first.</p>
+
 <h2>What you start with</h2>
-<p>Every new survivor gets plain starter clothing and a little food. Some starting outfits are themed by job. You also carry an <strong>ID card</strong>, a license-style card made for your character.</p>
+<p>Every new survivor gets plain starter clothing, named "Freshie", and a little food. Some starting outfits are themed by job. You also carry an <strong>ID card</strong>, a license-style card made for your character.</p>
 <p>The starter set keeps you warm. That is all it does.</p>
 ${strip(['Jeans_Blue', 'TShirt_Grey', 'Sneakers_Black', 'Apple'])}
 
 <h2>The first hour</h2>
 <ol class="steps">
   <li><div><strong>Check your pockets.</strong> Open the inventory and see what fits where. Vests and pouches are made to fit each other, so try swapping them.</div></li>
-  <li><div><strong>Start the welcome quests.</strong> They begin on your first spawn. Quest givers stand around the map. Items marked BARTER are worth keeping for hand-ins.</div></li>
+  <li><div><strong>Start the quests.</strong> The first one begins by itself and sends you to the ship. Most quest givers stand on its top deck. Items marked BARTER are worth keeping for hand-ins.</div></li>
   <li><div><strong>Find water and food.</strong> Cook what you find.</div></li>
   <li><div><strong>Learn the colors.</strong> Items carry a colored strip for rarity. Gray is junk, green is useful, blue and purple are worth a second look. See <a href="@/rarity/">Rarity tiers</a>.</div></li>
-  <li><div><strong>Visit a trader.</strong> Traders sit in safe zones, and the biggest hub is the market ship. Open the <a href="@/map/">map</a> and switch on the trader layer to find the stalls. Sell loot, buy kit. See <a href="@/market/">Market</a>.</div></li>
+  <li><div><strong>Visit the traders.</strong> Open the <a href="@/map/">map</a>, find the nearest Trader Extract and take the helicopter to the market ship. The purple smoke on the top deck takes you on to the market hall. Sell loot, buy kit. See <a href="@/market/">Market</a>.</div></li>
   <li><div><strong>Plan a base.</strong> Doors are the weak point of every base. Read <a href="@/raiding/">Raiding</a> before you pick a spot.</div></li>
 </ol>
 
-<h2>Safe zones</h2>
-<p>Trader hubs are safe zones. Nobody can plant a charge or breach a door inside one, so you can shop without watching your back. The hub on the ship is one of them. Cars are sold only at Green Mountain and helicopters only at the Krasnostav airstrip. A helicopter ride runs between the Green Mountain traders and the rest of the map.</p>
+<h2>The safe zone</h2>
+<p>The <strong>market ship</strong> and its <strong>market hall</strong> are the only safe place. Nobody takes damage there and nobody can plant a charge, so you can shop without watching your back.</p>
+<h2>Getting to the ship</h2>
+<p>Four <strong>Trader Extract</strong> helicopters are marked on your map: <strong>NWAF</strong> (north west airfield), <strong>NEF</strong> (north east fields), <strong>CF</strong> (central fields) and <strong>Balota</strong>. Stand in the green smoke and wait out the countdown. To go back, use the smoke at the helicopter on the ship. You land near the pad you left from.</p>
+<h2>On the ship</h2>
+<p>The ship will never sail again. Its top deck is a community center now: a well with clean water, a soup kitchen, a garden with a greenhouse, notice boards and a fire ring. Most quest givers and the Dispatch board are here too.</p>
+<p>The traders are in the <strong>market hall</strong>. Stand in the <strong>purple smoke</strong> on the top deck for 10 seconds and you are there. The purple smoke in the corner of the hall where you arrive brings you back to the deck.</p>
+<h2>Cars and helicopters</h2>
+<p>Both are sold in one place, the hangar at the <strong>Krasnostav airstrip</strong>. It is <strong>not a safe zone</strong>. Other survivors can shoot you there, so look around before you walk in with cash. More on the <a href="@/market/">Market</a> page.</p>
 
 <h2>Good to know</h2>
 <ul>
-  <li><strong>Restart warnings.</strong> A banner at the top of the screen counts down at 20, 15, 10 and 5 minutes, then every minute for the last five. Get somewhere safe.</li>
+  <li><strong>Restarts.</strong> The server restarts four hours after it last started. A banner warns you at 20, 15, 10 and 5 minutes, then every minute for the last five. Get somewhere safe.</li>
   <li><strong>Logging out in a fight.</strong> Logging out puts you to sleep and starts a countdown. Leaving mid-fight is not free.</li>
   <li><strong>Rolled your vehicle?</strong> A wrench flips it back onto its wheels.</li>
   <li><strong>Protect your base.</strong> A raid alarm kit tells you when someone is at the door.</li>
@@ -176,6 +188,8 @@ add({
 <dl class="facts">
   <dt>Loot boxes</dt><dd>Boxes and cases in four tiers. Higher tier, better contents. Metal cases hold guns more often.</dd>
   <dt>Gun cases</dt><dd>Pistol, rifle and shotgun cases. Hold the key to open. Gun case keys turn up as loot.</dd>
+  <dt>Oil rig</dt><dd>A platform out at sea with armed guards. Loot lies on the main deck and on the floor above it, in the upper crew quarters and on the mezzanine. Several stairs lead up, so watch more than one. Its locked room takes the <a href="@/keycards/">Oil Rig Storage Keycard</a>.</dd>
+  <dt>Beach radio station</dt><dd>A walled station on a platform by the shore. Walk in over the causeway from the beach, or come by boat and use one of the two slips. Look in the radio building, the radar building, the guard shed, the tower and the containers.</dd>
   <dt>Buried barrels</dt><dd>Hundreds are buried across the map. Dig one up with a shovel. They hold less than a box, but nobody is watching them.</dd>
   <dt>Crash wrecks</dt><dd>Helicopter wreck sites with locked crates. A Military key opens them.</dd>
   <dt>Keyed crates</dt><dd>Police, Civilian, Hunter, Military and Fishing crates each want their own key, and the key is used up. Color key crates sit inside buildings, two per color. More in <a href="@/keycards/">Keycard rooms</a>.</dd>
@@ -184,6 +198,16 @@ add({
 
 <h2>Food</h2>
 <p>There are ${count('dish')} cooked dishes on top of basic cooking: baked potato boxes, sausages, stews, soups, canned goods and more. A dish usually needs a few ingredients, such as potatoes, cheese and meat. Open the recipe bench and pick <strong>Cooking</strong> to see them all. What traders sell, and where the real food comes from, is on <a href="@/food/">Food and water</a>.</p>
+
+<h2>Rain catcher</h2>
+<p>A rain catcher gives your base clean water without a well.</p>
+<ol class="steps">
+  <li><div><strong>Gather the parts.</strong> One rope, four metal sheets, four long sticks and a burlap sack. Keep them on you or on the ground within 2 m.</div></li>
+  <li><div><strong>Craft the kit.</strong> Hold the rope and combine it with a metal sheet.</div></li>
+  <li><div><strong>Place it under open sky.</strong> Take the kit in your hands and look at flat, clear ground about 2 m in front of you. It cannot go in another clan's territory. Pick the spot with care. Once it stands you cannot pick it up again.</div></li>
+  <li><div><strong>Fill up.</strong> Hold a bottle, canteen, pot or bucket, look at the catcher and use Drain liquid. Coffee cups, mugs and the coffee thermos do not take water.</div></li>
+</ol>
+<p>It holds up to 200 liters. Heavy rain adds about 750 ml a minute. In dry weather it still gathers about 20 ml a minute, up to 20 liters. The rain catcher is made by Crowley (gononono). See <a href="@/credits/">Credits</a>.</p>
 
 <h2>Medicine</h2>
 ${strip([['BandageDressing', 'Bandage'], 'Epinephrine', ['SalineBag', 'Saline bag']])}
@@ -205,10 +229,24 @@ ${strip(['Hatchet', 'Hacksaw', 'Shovel', 'Crowbar', ['SledgeHammer', 'Sledgehamm
 
 <h2>Weapons</h2>
 <p>The server carries more than 200 different guns, and over 470 once every finish and camo is counted, plus about 40 melee weapons. Most come from loot, crates and keycard rooms, and traders buy any you do not need.</p>
+<p>Heavy .338 and .50 semi-automatic rifles hit hard but fire slowly, and many rifles and machine guns climb on full auto. Fire in short bursts.</p>
 
 <h2>Gear</h2>
 ${strip([['PlateCarrierVest', 'Plate carrier'], ['AliceBag_Green', 'Alice backpack'], ['MountainBag_Green', 'Mountain backpack'], ['HuntingBag', 'Hunting backpack']])}
-<p>Vests, rigs and fifteen kinds of pouch are made to fit each other. Most pairings attach. A few are refused on purpose, so a small vest cannot carry a huge pouch.</p>`,
+<p>Vests, rigs and fifteen kinds of pouch are made to fit each other. Most pairings attach. A few are refused on purpose, so a small vest cannot carry a huge pouch.</p>
+
+<h2>Armor</h2>
+<p>Armor cuts the damage of a hit and wears out as it takes them. Paragon vests and helmets stop the most, but they are not magic: rifle hits can still knock you out, and they wear out in a long fight.</p>
+<p>This is how many chest hits it takes at close range against armor in good condition. Bleeding or a knockout can end a fight sooner.</p>
+${table(['Round', 'No armor', 'Plate carrier', 'Best Paragon vest'], [
+  ['5.56', '1', '4', '6'],
+  ['5.45', '1', '3', '5'],
+  ['.308', '1', '3', '4'],
+  ['.338', '1', '2', '3'],
+  ['12.7x55', '1', '3', '4'],
+  ['.300 Blackout', '2', '4', '6'],
+  ['4.6x30 (MP7)', '3', '7', '12'],
+], { num: [1, 2, 3] })}`,
 })
 
 // DEATH
@@ -223,7 +261,7 @@ add({
 <h1>Death and respawn</h1>
 <p class="lede">You will die. What matters is how fast you get back to your body bag.</p>
 <h2>How to respawn</h2>
-<p>When you die, the screen shows "You are dead" and the respawn menu opens by itself a moment later. Pick <strong>Respawn</strong>, choose where to start, and you are back as a new survivor. If the menu does not appear, press Esc.</p>
+<p>When you die, the screen shows "You are dead" and the respawn menu opens by itself a moment later. Pick <strong>Respawn</strong>, choose a town (Berezino, Solnichniy, Elektrozavodsk or Chernogorsk), and you are back as a new survivor. If the menu does not appear, press Esc.</p>
 <h2>Getting your gear back</h2>
 <p>Your belongings go into a <strong>body bag</strong> where you fell. Go back for it. Anyone can search it, so move fast, or bring a friend to cover you. If someone else has already taken it, it is gone. A body bag is too heavy for any inventory, so you carry it in your hands.</p>
 <h2>Waiting to respawn</h2>
@@ -398,13 +436,24 @@ ${strip([['MrNewb_KeyCrate_Green', 'Green key crate'], ['MrNewb_KeyCrate_Blue', 
 ${table(['Step', 'What happens'], [
   ['Swipe', 'The right card opens the door. The card is used up.'],
   ['Wrong card', 'Denied. The card stays with you. Every color, White included, opens only its own door.'],
-  ['Open', 'The door stays open about 30 minutes. A warning shows before it closes.'],
+  ['Open', 'The door stays open about 30 minutes. A warning shows before it closes. Get out in time: if you are inside when it shuts, you stay locked in.'],
   ['Closed', 'A short cooldown, then the chest is cleared and refilled.'],
 ])}
 <p>All fifteen colors have a keycard room door. A raid charge does nothing to them.</p>
 
 <h3>Finding the doors</h3>
-<p>All 15 keycard room doors are marked on the <a href="@/map/">map</a>, each pin in its card color. The key crates and anything inside a room are not marked, so finding those is up to you.</p>
+<p>One keycard room for each of the 15 colors is marked on the <a href="@/map/">map</a>, each pin in its card color. The key crates and anything inside a room are not marked, so finding those is up to you. A few more card doors are out there and not marked at all.</p>
+<p>The <a href="@/labs/">underground labs</a> have keycard doors too. They take the same Green, Blue, Red, Black and Purple cards.</p>
+
+<h2>Named keycards</h2>
+<p>Four more cards have a name instead of a color. They are rare. Look in military buildings, military crates and crash site crates, and some bosses carry one.</p>
+${table(['Card', 'What it opens'], [
+  ['<strong>Research Facility Keycard</strong>', 'The Research Facility gate. Puts you on floor 1.'],
+  ['<strong>Research Facility Floor 2 Keycard</strong>', 'The same gate, but you arrive on floor 2. Rarer.'],
+  ['<strong>Research Facility Floor 3 Keycard</strong>', 'The same gate, straight to floor 3. The rarest of the four.'],
+  ['<strong>Oil Rig Storage Keycard</strong>', 'The keycard room on the oil rig. A Black card does not open it.'],
+])}
+<p>Each card has its own moving picture, so you can tell them apart in your hand. How the gate works is on <a href="@/research-facility/">Research Facility</a>.</p>
 
 <h2>Keyed crates</h2>
 ${strip([['MrNewb_Key_Police', 'Police key'], ['MrNewb_Key_Military', 'Military key']])}
@@ -416,10 +465,122 @@ ${table(['Crate', 'Key', 'Where the crate stands'], [
   ['Military crate', 'Military key', 'Military sites. Some wait 30 seconds before they open.'],
   ['Fishing crate', 'Fishing key', 'Boathouses'],
 ])}
-<p>The loot matches the name: police gear from Police crates, fishing gear from Fishing crates. A few supply and cache crates need no key at all, they just take 20 to 25 seconds to open by hand. Bunker reserve crates take a Military key. A crowbar does not open any of them.</p>
+<p>The loot matches the name: police gear from Police crates, fishing gear from Fishing crates. A few supply and cache crates need no key at all. One press opens them. Bunker reserve crates take a Military key. A crowbar does not open any of them.</p>
 
 <h2>Lock rooms</h2>
 <p>Three more rooms sit behind a card reader. One takes a Blue card, one a Red card and one a Black card. Each takes only its own color, and an alarm sounds while it is open.</p>`,
+})
+
+// LABS
+add({
+  slug: 'labs',
+  title: 'Underground labs',
+  nav: 'Underground labs',
+  fq: '98.6',
+  desc: 'The four underground labs on Dead Signal: Object 61, Cold Stack, Ward Nine and Black Depot, the power switch, locked rooms and how to get out. Plus Relay Bunker K-7 and the Yellow Halls.',
+  station: 'vaults',
+  body: `
+<h1>Underground labs</h1>
+<p class="lede">Four sealed labs, reached through a ring of light. They are dark when you arrive, full of infected, and the best rooms are behind keycard doors.</p>
+
+<h2>The four labs</h2>
+${table(['Lab', 'Floors', 'What it is like'], [
+  ['<strong>Object 61</strong>', '3', 'Glass labs and offices round open walkways, with L-shaped stairs between the floors. No keycard doors to worry about.'],
+  ['<strong>Cold Stack</strong> (Object 62)', '4', 'Four rings of rooms round a deep central pit. Long sight lines across the drop.'],
+  ['<strong>Ward Nine</strong> (Object 63)', '3', 'A quarantine hospital: wards, an operating theatre, a morgue and long corridors.'],
+  ['<strong>Black Depot</strong> (Object 64)', '3', 'A freight hall with galleries above it. Whoever holds a gallery sees the whole floor.'],
+], { num: [1] })}
+
+<h2>Getting in</h2>
+<p>Each lab has its own way in out in the world: a tall ring with a turning light inside. Step into the ring and you are in the lab. The rings are not on the map and not on this page. Finding them is part of the job.</p>
+<p>Object 61 has a second way in, behind a Black keycard door somewhere on the map. Go in that way and you come out at one of 20 spots around that door, not at the usual exit.</p>
+<ul>
+  <li>In Cold Stack, Ward Nine and Black Depot your group arrives together, and other people arrive somewhere else.</li>
+  <li>If every arrival spot is busy or watched, stay in the ring. It lets you in when one is clear.</li>
+  <li>The server announces that someone has gone into one of those three labs. It gives no name and no place.</li>
+</ul>
+
+<h2>Turn the power on</h2>
+<p>Every lab starts dark, with only red emergency lamps burning. Each has <strong>one main power switch</strong>, a wall lever with a red lamp over it. Throw it and the lights come on in the whole lab.</p>
+<ul>
+  <li>Anyone can throw it, on or off, and everybody sees the change. After a throw it waits 15 seconds before it moves again.</li>
+  <li>The power goes off again about 10 minutes after the last person leaves.</li>
+  <li>A voice over the speakers says when the power comes back, and everybody in the lab hears it. It also speaks when someone comes in through a ring. If you hear "Entry detected", you are not alone.</li>
+  <li>Bring a flashlight. You need it to find the switch.</li>
+  <li>Light helps everyone. If you know the way, you may prefer the dark.</li>
+</ul>
+
+<h2>Doors</h2>
+<p>The heavy grey cell doors between rooms never lock, with the power on or off. You can shut one behind you and always open it again. So can everyone else. Only the keycard doors below stay locked.</p>
+
+<h2>Locked rooms</h2>
+<p>Cold Stack, Ward Nine and Black Depot each have five keycard doors: one Green, one Blue, one Red, one Black and one Purple. Each takes only its own color. See <a href="@/keycards/">Keycard rooms</a> for where the cards come from.</p>
+${table(['Door', 'Crates unlock after', 'What to know'], [
+  ['Green', '2 min', 'The count starts when the door opens.'],
+  ['Blue', '3 min', 'Same.'],
+  ['Red', '5 min', 'Same. It also holds a military crate.'],
+  ['Black', '4 min', 'The room in front of the final vault. You need it to reach the Purple door.'],
+  ['Purple', '10 min', 'The final vault, with the best loot in the lab. The count only runs while someone is standing in the room.'],
+])}
+<p>The server announces these rooms when they are opened and when their crates unlock, so expect company. Everybody in the lab shares the same loot. The first to open a crate gets it.</p>
+
+<h2>Getting out</h2>
+<p>Look for a ring inside the lab. You never need a card, a key or a timer to leave. Object 61 has one ring to leave by. The other three have several, on different floors, and they put you back on the surface near the lab. Cold Stack picks from a dozen spots, so nobody can camp the exit.</p>
+
+<h2>When it refills</h2>
+<ul>
+  <li><strong>Object 61:</strong> new infected and crates 45 minutes after the last visit began, once the lab is empty.</li>
+  <li><strong>The other three:</strong> 90 minutes after the first person went in, once nobody has been inside for 5 minutes. The doors lock again and the crates are restocked.</li>
+  <li>Leaving and coming back does not refill anything early.</li>
+</ul>
+
+<h2>Two more places behind a ring</h2>
+<p>These are not labs, but you get in the same way: find the ring and step in. They have no keycard doors.</p>
+<dl class="facts">
+  <dt>Relay Bunker K-7</dt><dd>An old military relay bunker, still garrisoned by infected. Look for supply crates, a relay cache and, on a good day, a military crate.</dd>
+  <dt>The Yellow Halls</dt><dd>Yellow rooms and corridors that all look the same. Supply and civilian crates stand among them, and sometimes a police crate. Remember the way back to the ring.</dd>
+</dl>
+<p>The more people go in, the more infected wake up. New infected and crates come 45 minutes after the last visit began, once the place is empty. Where the rings stand is for you to find.</p>`,
+})
+
+// RESEARCH FACILITY
+add({
+  slug: 'research-facility',
+  title: 'Research Facility',
+  nav: 'Research Facility',
+  fq: '98.8',
+  desc: 'The Research Facility on Dead Signal: the sealed gate, the three keycards, the free opening every two and a half hours and what the server announces.',
+  station: 'vaults',
+  body: `
+<h1>Research Facility</h1>
+<p class="lede">Three floors behind a sealed gate. Bring a keycard, or wait for the gate to open by itself.</p>
+
+<h2>Getting in with a card</h2>
+<p>Hold the card in your hands and step into the gate. The card is used up.</p>
+${table(['Card', 'You arrive on'], [
+  ['Research Facility Keycard', 'Floor 1'],
+  ['Research Facility Floor 2 Keycard', 'Floor 2'],
+  ['Research Facility Floor 3 Keycard', 'Floor 3'],
+])}
+<p>The card decides where you arrive, not how far you can go. Stairs join all three floors. A higher card gets you to the top before the people walking up from floor 1. The cell doors between the rooms never lock.</p>
+<p>Without a card nothing happens, and a message tells you how many minutes are left until the gate opens by itself. Where to look for the cards is on <a href="@/keycards/">Keycard rooms</a>.</p>
+
+<h2>The free opening</h2>
+<p>Every <strong>two and a half hours</strong> the gate opens by itself for <strong>30 minutes</strong>. Floor 1 needs no card while it is open. Floors 2 and 3 always need theirs.</p>
+<ul>
+  <li>Everybody on the server is told when it opens, 5 minutes before it seals, and when it seals.</li>
+  <li>A floor 1 card is not used up while the gate is open.</li>
+  <li>The count goes on after a server restart. It does not start over.</li>
+</ul>
+
+<h2>Everyone will know</h2>
+<p>Use a card while the gate is sealed and the whole server reads "Someone has entered the Research Facility." It gives no name, but others may come.</p>
+
+<h2>Getting out</h2>
+<p>The way out is always free. You need no card and there is no timer.</p>
+
+<h2>Where is it?</h2>
+<p>The gate is not marked on the map, and we are not going to tell you here.</p>`,
 })
 
 // KOTH
@@ -484,13 +645,13 @@ add({
   title: 'Map',
   nav: 'Map',
   fq: '99.2',
-  desc: 'The Dead Signal map: traders, keycard room doors, quest givers, helicopter pickups, safe zones and towns, with all 15 keycard room doors pinned.',
+  desc: 'The Dead Signal map: the vehicle trader, trader extracts, quest givers, the safe zone and towns, with a keycard room pinned for each of the 15 colors.',
   station: 'vaults',
   wide: true,
   scripts: ['map.js'],
   body: `
 <h1>Map</h1>
-<p class="lede">The places your in-game map marks, plus all 15 keycard room doors. Drag to move, scroll or pinch to zoom, tap a pin for what it is and what to bring.</p>
+<p class="lede">The places your in-game map marks, plus a keycard room for each of the 15 colors. Drag to move, scroll or pinch to zoom, tap a pin for what it is and what to bring.</p>
 <div class="mapapp">
   <div class="map-stage">
     <div class="map-view" id="map-view">
@@ -505,8 +666,9 @@ add({
   <aside class="map-rail" aria-label="Map layers and search">
     <div><label for="map-q">Find a place</label><input id="map-q" type="search" placeholder="Green keycard room, Kamenka, Crowley" autocomplete="off"><ul class="map-results" id="map-results" hidden></ul></div>
     <div><span class="rail-h">Layers</span><div class="map-layers" id="map-layers"></div></div>
-    <p class="map-note"><b>Krasnostav Safe Zone.</b> It works like every green safe zone. Inside the outline nobody takes damage or bleeds, vehicles are protected, infected and animals are cleared, and you cannot plant a charge or breach a door. Items left on the ground are cleaned up after 15 minutes.</p>
-    <p class="map-note"><b>Keycard rooms.</b> All 15 doors are pinned, each in its card color. Key crates and what is inside the rooms are not marked.</p>
+    <p class="map-note"><b>Safe zone.</b> The market ship is the only one on the map. The traders stand in the market hall, which you reach through the purple smoke on the ship's top deck. It is just as safe. Inside the circle nobody takes damage or bleeds, vehicles are protected, infected and animals are cleared, and you cannot plant a charge or breach a door. Items left on the ground are cleaned up after 15 minutes.</p>
+    <p class="map-note"><b>Krasnostav airstrip.</b> Cars and helicopters are sold here, and Colonel Radan stands next to the traders. It is not a safe zone.</p>
+    <p class="map-note"><b>Keycard rooms.</b> One door per color is pinned, each in its card color. Key crates and what is inside the rooms are not marked.</p>
     <p class="map-note">Coordinates are in meters, x east and z north, the same numbers the game uses. The base is the game's own satellite map.</p>
   </aside>
 </div>`,
@@ -518,17 +680,44 @@ add({
   title: 'Quests',
   nav: 'Quests',
   fq: '103.0',
-  desc: 'Dead Signal quests: the welcome chain, quest givers and BARTER items.',
+  desc: 'Dead Signal quests: the eight-chapter story, who gives which quest, daily and weekly jobs and BARTER items.',
   station: 'world',
   body: `
 <h1>Quests</h1>
-<p class="lede">More than a hundred quests. Start with the welcome chain.</p>
-<h2>How they work</h2>
+<p class="lede">More than a hundred and fifty quests, and a story in eight chapters. No spoilers and no solutions here.</p>
+<h2>Where to start</h2>
+<ol class="steps">
+  <li><div><strong>Welcome to Dead Signal.</strong> Begins by itself. Take a Trader Extract helicopter to the ship and find Ed on the deck.</div></li>
+  <li><div><strong>Meet the Radio Operator.</strong> Ed sends you to Crowley, also on the deck.</div></li>
+  <li><div><strong>Someone Still Listening.</strong> Talk to Gauge, the mechanic. This is the first quest of the story. When it is done, the Dispatch board and Hank have work for you too.</div></li>
+</ol>
+<h2>The story</h2>
+<p>The story is based on the world Ted wrote. It has eight chapters, and each one opens the next. You can stop anywhere and simply live here. Read the quest text: it names the building, the room and the floor. For the background, see <a href="@/lore/">The story in one minute</a>.</p>
+${table(['Chapter', 'What to expect'], [
+  ['1. The first transmission', 'Easy errands near the coast. Good for a new survivor.'],
+  ['2. Names without graves', 'Papers from the first weeks, in towns and villages, and your first vault.'],
+  ['3. Standing orders', 'Police stations, a military camp and another vault.'],
+  ['4. Below the surface', 'Object 61 and the other labs. Bring a light and read <a href="@/labs/">Underground labs</a> first.'],
+  ['5. A ship that never made port', 'The wreck of the Mercy Star. You need full gas protection.'],
+  ['6. The island of steel', 'The oil rig and its armed guards. Bring a friend.'],
+  ['7 and 8', 'We are not going to tell you.'],
+])}
+<p><strong>The Last Safe Harbor</strong> is a side story from Sofia about the closed sea. It opens after chapter 1.</p>
+<h2>Who gives quests</h2>
+${table(['Who', 'Where', 'What for'], [
+  ['Gauge, Sofia, Dr. Petrenko, Dr. Sokolov, Moth', 'Top deck of the market ship', 'The story'],
+  ['Colonel Radan', 'Krasnostav airstrip, next to the vehicle traders. Not a safe zone.', 'The story'],
+  ['Brother Tomas', 'His place in the west. See the <a href="@/map/">map</a>.', 'The story'],
+  ['Dispatch board', 'Top deck', 'Daily and weekly jobs, secure case upgrades'],
+  ['Carl, Christian, Stretch', 'Top deck', 'Their own odd errands. You can start these right away.'],
+  ['Crowley', 'Top deck', 'Camps, dead drops and strange ideas'],
+  ['Gary and Ed', 'Top deck', 'Crafting and supply errands'],
+  ['Hank', 'Top deck', 'Hunting and fishing. See <a href="@/hunting/">Hunting and fishing</a>.'],
+])}
+<h2>Good to know</h2>
 <ul>
-  <li>The welcome chain begins on your first spawn.</li>
-  <li>Quest givers stand around the map. Talk to one to see what they need.</li>
   <li>Items with a BARTER label are for hand-ins, so keep them.</li>
-  <li>Hunting and fishing work comes from Hank on the ship. See <a href="@/hunting/">Hunting and fishing</a>.</li>
+  <li>The old radio chain is gone, and everyone starts the new story at its first quest. Other quests you finished stay finished.</li>
   <li>The Dispatch board posts daily and weekly contracts and a daily treasure dig. Secure case upgrades are Dispatch quests too. See <a href="@/market/">Market</a>.</li>
   <li>Hand-ins use items you find or make. See the <a href="@/recipes/">recipe bench</a> for how to craft them.</li>
 </ul>`,
@@ -545,6 +734,13 @@ add({
   body: `
 <h1>Market and economy</h1>
 <p class="lede">Traders buy your loot and sell you kit. Everything goes through one window with a cart.</p>
+<h2>Where the traders are</h2>
+<p>In the <strong>market hall</strong>. Take a Trader Extract helicopter to the market ship and stand in the <strong>purple smoke</strong> on the top deck for 10 seconds. The purple smoke in the corner where you arrive takes you back. The hall is a safe zone, like the ship.</p>
+<ul>
+  <li><strong>West half.</strong> Stalls built from shipping containers: food, medicine, weapons, attachments, building supplies, vehicle parts, clothing and spray cans.</li>
+  <li><strong>By the walkway.</strong> The player market, the special stock trader, the safe for your personal stash and the bounty clerk.</li>
+  <li><strong>East side.</strong> A small farm with a well, and the gardening, fishing and hunting stalls.</li>
+</ul>
 <h2>Using the market</h2>
 <ul>
   <li>Open a trader to see a list or a grid of items with pictures and prices.</li>
@@ -552,6 +748,19 @@ add({
   <li><strong>Buy all</strong> buys the cart. Above 5,000 cash a confirm window asks first.</li>
   <li><strong>Sell all</strong> sells what you pick, and also asks before it goes through.</li>
   <li>History shows what you bought and sold.</li>
+</ul>
+<h2>Buying a vehicle</h2>
+<p>Cars and helicopters are sold in the hangar at the Krasnostav airstrip, side by side. It is not a safe zone, so go in a group or go quietly.</p>
+<ul>
+  <li>Your vehicle arrives on the tarmac outside. Keep the key on you.</li>
+  <li><strong>Parking meter.</strong> Park within 20 m of the meter at the hangar, with the key on you, to store up to two vehicles. The cargo is stored with the vehicle. Storing costs about 1 percent of the vehicle price, in cash.</li>
+</ul>
+<h2>The Black Market</h2>
+<p>One trader pays more than the rest: about 15 percent more for most things, and up to about 30 percent more for high-end guns and most weed products. Loose buds and small bags of weed bring the normal price. He also sells, but he asks more than the hall does.</p>
+<ul>
+  <li>He stays in one place. He is not on the map, and we are not going to tell you where he is.</li>
+  <li>There is <strong>no safe zone</strong> around him. You can be shot while you trade.</li>
+  <li>He takes no vehicles, vehicle parts, meat or fish.</li>
 </ul>
 <h2>Sell-only items</h2>
 <p>Base building items and base storage are <strong>sell-only</strong>. A trader buys them from you. You cannot buy them. Craft them instead. Most other loot that traders accept, such as extra weapons, magazines, attachments, clothing and wild finds, is sell-only too. If you carried it, a trader will almost always buy it.</p>
@@ -606,11 +815,15 @@ add({
   body: `
 <h1>FAQ</h1>
 <p class="lede">Short answers. If yours is not here, ask in the ${discord}.</p>
-${faq('How do I respawn?', '<p>The respawn menu opens by itself after you die. Pick Respawn and choose a spawn point. If it does not open, press Esc.</p>')}
+${faq('How do I respawn?', '<p>The respawn menu opens by itself after you die. Pick Respawn and choose a town: Berezino, Solnichniy, Elektrozavodsk or Chernogorsk. If it does not open, press Esc.</p>')}
 ${faq('How do I get my gear back?', '<p>Your things are in a body bag where you died. Go back and open it. Anyone can loot it, so be quick.</p>')}
 ${faq('What are keycards?', '<p>Colored cards that open locked crates and keycard room doors. There are 15 colored keycards, and each opens its own matching keycard room. Five of them, Green, Blue, Red, Black and Purple, also form a chain: each room gives the next card. See <a href="@/keycards/">Keycard rooms</a>.</p>')}
+${faq('How do I get into the Research Facility?', '<p>Step into its gate with a Research Facility keycard in your hands. Or wait: the gate opens by itself every two and a half hours for 30 minutes, and floor 1 is free then. See <a href="@/research-facility/">Research Facility</a>.</p>')}
 ${faq('Where do I find the Purple card?', '<p>Open a Black crate or the Black keycard room. Green gives Blue, Blue gives Red, Red gives Black, and Black gives Purple. A Purple color key can also turn up as loot.</p>')}
 ${faq('A keycard room door did not open. Why?', '<p>Check the color. Each door wants its own card, and the wrong one is refused. After someone uses a door it also has a short cooldown.</p>')}
+${faq('Where do I buy a car or a helicopter?', '<p>At the Krasnostav airstrip, both in the same hangar. It is not a safe zone. See <a href="@/market/">Market</a>.</p>')}
+${faq('Where are the safe zones?', '<p>There is one, the market ship with its market hall. Take a Trader Extract helicopter to get there. Krasnostav and Green Mountain are not safe zones.</p>')}
+${faq('The lab is pitch dark. What now?', '<p>Find the main power switch, a wall lever with a red lamp over it. There is one in every lab, and it lights the whole place. See <a href="@/labs/">Underground labs</a>.</p>')}
 ${faq('How do I open a color key crate?', '<p>Use the matching card or color key, crouched, aiming at the crate. The wrong one is refused. Two crates per color hide in buildings across the map.</p>')}
 ${faq('How do I see the leaderboard?', '<p>Type <code>/top</code> in chat, or open the Leaderboard in the Hub.</p>')}
 ${faq('What is King of the Hill?', '<p>A timed event. A hill appears on the map, and whoever holds it long enough wins a loot crate. See <a href="@/koth/">King of the Hill</a>.</p>')}
@@ -619,10 +832,12 @@ ${faq('How long does a raid take?', `<p>Each light charge costs about ${mins(P.p
 ${faq('Can I raid walls?', '<p>No. Only doors, gates, hatches and windows can be breached.</p>')}
 ${faq('What do the item colors mean?', '<p>Rarity. Gray is junk, green is useful, blue is rare, purple is epic, and it climbs from there. See <a href="@/rarity/">Rarity tiers</a>.</p>')}
 ${faq('Can I craft base kits?', '<p>Yes, at a workbench with a blueprint. The recipe bench lists every piece. Traders only buy base items from you, they do not sell them.</p>')}
-${faq('When does the server restart?', '<p>Every six hours: 00:00, 06:00, 12:00 and 18:00 server time, which is US Eastern. A banner counts down first. See <a href="@/server-info/">Server info</a>.</p>')}
+${faq('When does the server restart?', '<p>Four hours after it last started, so there are no fixed clock times. A banner on your screen counts down the last 20 minutes. See <a href="@/server-info/">Server info</a>.</p>')}
 ${faq('How many players can be in a group?', '<p>Six, clan and team together. See <a href="@/server-info/">Server info</a>.</p>')}
 ${faq('Can I have more than one base?', '<p>No. Each player can claim one territory, and a second flag is refused. Your clan, up to six members, can build inside it with you. Outsiders cannot build there.</p>')}
-${faq('Where do I sell meat and pelts?', '<p>At the Hunter stall on the ship. See <a href="@/hunting/">Hunting and fishing</a>.</p>')}
+${faq('Where did the traders go?', '<p>They moved to the market hall. Stand in the purple smoke on the top deck of the market ship and wait 10 seconds. See <a href="@/market/">Market</a>.</p>')}
+${faq('Where is the Black Market?', '<p>Somewhere out there. He is not on the map, and finding him is part of the job. See <a href="@/market/">Market</a> for what he pays.</p>')}
+${faq('Where do I sell meat and pelts?', '<p>At the Hunter stall in the market hall. See <a href="@/hunting/">Hunting and fishing</a>.</p>')}
 ${faq('How many weapons are there?', '<p>More than 200 different guns, and over 470 counting every finish and camo, plus about 40 melee weapons. See <a href="@/survival/">Survival and crafting</a>.</p>')}
 ${faq('How do I link my Discord?', '<p>Type /link in the Discord and paste the code it gives you into the game. See <a href="@/discord/">Discord and linking</a>.</p>')}
 ${faq('What proof do I need for a ticket?', '<p>Player reports need a video or screenshots. Lost loot needs proof of the item and the loss. Bug reports need numbered steps. See <a href="@/discord/">Discord and linking</a>.</p>')}
@@ -653,6 +868,7 @@ ${table(['Creator', 'Mod', 'What it gives the server'], [
   cr('peetpan', 'CookZ', wsl(3302732231, 'CookZ'), 'Recipes, dishes, the cookbook, scripts and models for cooking.', 'Third-party art credited by the author: box model after gulvtaepper (CC BY 4.0), icons from Flaticon and Freepik artists. Only class names were changed.'),
   cr('7ka', 'CookZ Realistic Packaging', wsl(3566508757, 'CookZ Realistic Packaging'), 'Realistic can, box and cheese textures for CookZ.'),
   cr('The One Who Knocks (credits: Kyle)', "TOWK's Medical", wsl(3786013374, "TOWK's Medical"), 'Field treatment kits, injectors and pills, with their actions and effects.'),
+  cr('Crowley (gononono)', 'MRC Rain Catcher', wsl(3862798166, 'MRC Rain Catcher'), 'A rain catcher you craft and place under open sky to collect water, with its model, recipe and scripts.', 'Repacked with the author\'s permission. We added a small patch so it stays open when nobody is near.'),
   cr('Averie (LifeAfter)', 'MegaFoodPack', wsl(2789302074, 'MegaFoodPack'), 'A large pack of food items.'),
   cr('Sir Kydric', 'Namalsk Clothing Expansion', wsl(2319479581, 'Namalsk Clothing Expansion'), 'Extra clothing.'),
   cr('HennySea, after More Containers and Decorations', 'More Containers V2', wsl(3450039079, 'More Containers V2') + ' (original ' + ext(ws(1638457776), 'here') + ')', 'Storage containers and crafted container items.'),
@@ -729,6 +945,9 @@ ${table(['Creator', 'Work', 'What we did'], [
 <h2>Map imagery</h2>
 <p>The map page uses the Chernarus satellite imagery from the game itself. Chernarus map imagery &copy; Bohemia Interactive.</p>
 
+<h2>The story</h2>
+<p>The story of Dead Signal, its history, places and characters, is written by <strong>Ted</strong>. Read it in <a href="@/lore/">The story in one minute</a> and the chapters after it.</p>
+
 <h2>Made in-house by MrNewb</h2>
 <p>These are our own work: the loot system, key crates and keycard room doors, raid charges, the admin and staff menu, King of the Hill, bank, extraction, factions, the market window, quests, rarity badges, survival tweaks, the keypad lock, body bags, gear fit, trader hub, sky and custom props, plus the Dead Signal loot props, bags and original art.</p>
 
@@ -742,7 +961,7 @@ add({
   title: 'Server info and rules',
   nav: 'Server info',
   fq: '88.7',
-  desc: 'Dead Signal server info: restart times, the base and group rules, darker nights and where to see the next restart.',
+  desc: 'Dead Signal server info: restart times, the base and group rules, and darker nights.',
   station: 'start',
   body: `
 <h1>Server info and rules</h1>
@@ -764,7 +983,7 @@ add({
 </ol>
 <h3>In the world</h3>
 <ol class="rules" start="8">
-  <li>Raiding is part of the game. Only doors, gates, hatches and windows can be breached, and trader safe zones are off limits. See <a href="@/raiding/">Raiding</a>.</li>
+  <li>Raiding is part of the game. Only doors, gates, hatches and windows can be breached, and the trader ship is off limits. See <a href="@/raiding/">Raiding</a>.</li>
   <li>One base per player and groups of up to six. Do not work around either limit.</li>
   <li>Do not build to block keycard room doors, traders or spawn points.</li>
 </ol>
@@ -775,11 +994,10 @@ add({
 </ol>
 <p>Breaking a rule can mean a warning, a timeout, a kick or a ban, depending on how bad it is. Something looks wrong? Open a ticket in the tickets channel on Discord. See <a href="@/discord/">Discord and linking</a>.</p>
 <h2>Restarts</h2>
-<p>The server restarts four times a day, every six hours: <strong>00:00, 06:00, 12:00 and 18:00 server time</strong>. Server time is US Eastern. A backup is taken first, so nothing is lost.</p>
+<p>The server restarts <strong>four hours after it last started</strong>. There are no fixed clock times, because an extra restart for an update moves the next one.</p>
 <ul>
-  <li>A banner at the top of the screen counts down before every restart. Get somewhere safe and log out in a quiet spot.</li>
-  <li>The Discord status board shows the next restart and the ones after it. See <a href="@/discord/">Discord and linking</a>.</li>
-  <li>Eastern time changes with daylight saving. The restarts stay at the same clock time, so they move by an hour against your own clock twice a year.</li>
+  <li>A banner on your screen warns you at 20, 15, 10 and 5 minutes, then every minute for the last five. Get somewhere safe and log out in a quiet spot.</li>
+  <li>The server is back a few minutes later.</li>
 </ul>
 <h2>Rules that change how you play</h2>
 <dl class="facts">
@@ -787,10 +1005,10 @@ add({
   <dt>Groups of up to six</dt><dd>A clan or team holds at most six members, counted together. You cannot invite a seventh.</dd>
   <dt>No building near keycard room doors</dt><dd>Nobody can place base pieces or claim a flag close to a keycard room door. If a placement is refused near one, pick another spot. See <a href="@/keycards/">Keycard rooms</a>.</dd>
   <dt>Wipes are manual</dt><dd>Nothing wipes on a timer. When the server is wiped it is done by hand and announced in the Discord.</dd>
-  <dt>Safe zones</dt><dd>Trader hubs stay safe. No charges, no raids. See <a href="@/getting-started/">Getting started</a>.</dd>
+  <dt>Safe zone</dt><dd>The market ship and its market hall, nowhere else. No damage, no charges, no raids. See <a href="@/getting-started/">Getting started</a>.</dd>
 </dl>
-<h2>Darker nights</h2>
-<p>Nights are darker than before. Carry a flashlight or night vision if you plan to move after dark, and do not count on seeing the road.</p>
+<h2>Day and night</h2>
+<p>Daylight lasts longer than it used to and the night is over in half the time. Nights are properly dark, though. Carry a flashlight or night vision if you plan to move after dark, and do not count on seeing the road.</p>
 <h2>Weekly event</h2>
 <p>Every Saturday at 19:00 server time a crash site and a boss appear together for 30 minutes. Details are on the <a href="@/events/">Events</a> page.</p>
 <p>Questions or something that looks wrong: ask in the ${discord}.</p>`,
@@ -811,7 +1029,7 @@ add({
 <p>A new survivor can buy enough to stay alive and nothing more.</p>
 <dl class="facts">
   <dt>Tins and dry food</dt><dd>Baked beans, sardines, crackers and rice. They cost a fair amount, so buying every meal gets expensive fast.</dd>
-  <dt>Water</dt><dd>Water bottle, canteen, glass bottle and filtering bottle. Pumps and wells give water for free.</dd>
+  <dt>Water</dt><dd>Water bottle, canteen, glass bottle and filtering bottle. Pumps and wells give water for free, and there is a well on the top deck of the ship. At your base, a <a href="@/survival/">rain catcher</a> collects it for you.</dd>
   <dt>Garden produce</dt><dd>Potato, tomato, pumpkin, sliced pumpkin, zucchini and bell pepper, plus potato seeds and a few more seed packs. Seeds let you grow your own. See <a href="@/survival/">Survival and crafting</a>.</dd>
 </dl>
 <p>Everything else is <strong>sell-only</strong>: sweets, soda, snack food, other tins, bread, cheese, fruit and mushrooms. You can still sell what you find, you cannot buy it back. Meat and fish are not sold to players at all.</p>
@@ -824,7 +1042,7 @@ add({
   <li><strong>Loot.</strong> Houses, loot boxes and the Orange keycard crate hold tinned food.</li>
 </ul>
 <h2>How meat and fish sell</h2>
-<p>Meat and fish sell at the Hunter's stall on the ship, nowhere else. The price follows a simple curve.</p>
+<p>Meat and fish sell at the Hunter's stall in the market hall, nowhere else. The price follows a simple curve.</p>
 <ol class="steps">
   <li><div><strong>The first few sales pay well.</strong> A steak pays most when the stall is short of it.</div></li>
   <li><div><strong>Every sale drops the price.</strong> It falls fast. After about ten of one kind it is worth next to nothing.</div></li>
@@ -840,13 +1058,13 @@ add({
   title: 'Hunting and fishing',
   nav: 'Hunting and fishing',
   fq: '100.8',
-  desc: 'Hunting and fishing on Dead Signal: the Hunter on the ship, which pelts sell, where animals live and the hunting quests.',
+  desc: 'Hunting and fishing on Dead Signal: the Hunter in the market hall, which pelts sell, where animals live and the hunting quests.',
   station: 'world',
   body: `
 <h1>Hunting and fishing</h1>
-<p class="lede">Skin what you kill, carry it to the Hunter on the ship and sell it there. Wild animals pay best.</p>
+<p class="lede">Skin what you kill, carry it to the Hunter in the market hall and sell it there. Wild animals pay best.</p>
 <h2>Where to sell</h2>
-<p>The Hunter has a stall in the market hall on the ship, on the east side, at the north end, next to the fishing stall. It is the only place that buys meat, fish and pelts. Hank stands on the top deck right above it and gives out the hunting and fishing work. The stall <strong>buys only</strong>. It never sells.</p>
+<p>The Hunter has a stall on the east side of the market hall, next to the fishing stall. It is the only place that buys meat and fish. Hank stands on the top deck of the ship and gives out the hunting and fishing work. The stall <strong>buys only</strong>. It never sells.</p>
 <h2>What sells</h2>
 <ul>
   <li><strong>Pelts.</strong> Wolf, deer, boar, cow, sheep, goat and pig. Bigger and meaner animals pay more. Farm animals pay little on purpose.</li>
@@ -858,11 +1076,11 @@ add({
 <ol class="steps">
   <li><div><strong>Bring a knife.</strong> You skin the animal with it and cut steaks.</div></li>
   <li><div><strong>Find the animals.</strong> Deer live in the forests, boar near fields and woods, wolves in packs on the hills. Wolves come in fours and fives, so do not take a pack in the open.</div></li>
-  <li><div><strong>Carry it back.</strong> Take the pelts and steaks to the ship.</div></li>
+  <li><div><strong>Carry it back.</strong> Take the pelts and steaks to the market hall.</div></li>
   <li><div><strong>Be patient.</strong> Animals respawn slowly. There is not a deer behind every tree.</div></li>
 </ol>
 <h2>Quests from Hank</h2>
-<p>Finish the first radio quest chain before Hank talks to you.</p>
+<p>Finish Someone Still Listening, the first quest of the story, before Hank has work for you.</p>
 ${table(['Quest', 'What you do', 'How often'], [
   ['Deer, Boar and Wolf Tally', 'Three steps each. Kill 10, 25 then 50 deer or boar, and 5, 15 then 30 wolves. The last wolf step also gives the Hunter key.', 'Once. The count carries across sessions.'],
   ['Hunting Party', 'A group kills twenty animals between them. Everyone is paid.', 'Daily'],
@@ -903,6 +1121,8 @@ add({
 <p>A message names a boss target, where he is holding and his level. A map pin marks the spot. Armed leaders bring guards. Some spots hold a monster instead: the Pahen Monstr, the Branch Monster, the Butcher, the Astronaut, a Cosmonaut and a zombie bear. Monsters have far more health than a person, so bring real firepower. A level 1 boss carries a Blue crate key, level 2 a Red key and level 3 a Black key. The first boss shows up 45 minutes after a restart, then about every 90 minutes, and each stays for up to an hour. Kill it and take the key before it disappears.</p>
 <h2>Keycard room waves</h2>
 <p>When someone swipes a card at a keycard room door, the server announces the color and the place. Infected then rush the door. The more people at the door, the bigger the wave. The Green door does not do this. See <a href="@/keycards/">Keycard rooms</a>.</p>
+<h2>Research Facility opening</h2>
+<p>Every two and a half hours the Research Facility gate opens for 30 minutes and floor 1 needs no keycard. The server announces it. See <a href="@/research-facility/">Research Facility</a>.</p>
 <h2>King of the Hill</h2>
 <p>A hill opens on the map and the crate goes to whoever holds it. See <a href="@/koth/">King of the Hill</a>.</p>
 <h2>Weekly event</h2>
@@ -919,12 +1139,10 @@ add({
 <p>For the holidays, crashed sleighs, Christmas trees and bonfires appear around the map. They go away when the holiday event ends.</p>
 <h2>Boss monsters</h2>
 <p>Eight of the fourteen boss spots now hold creatures from Workshop mods. They use the same rules as any boss: a message, a map pin and a crate key as the prize. See <a href="@/credits/">Credits</a> for the creators.</p>
-<h2>The Black Market trader (not on yet)</h2>
-<p>A trader who walks the map is built but switched off while the team tests it. When it goes live it stays about 30 minutes at one place, then moves on, and a message says what town it was seen near. It has no guards, and it never sells weapons, armor, keys or explosives. The ship traders stay where they are.</p>
 <h2>Bounty board</h2>
-<p>The bounty clerk on the market ship lets you put a price on another survivor. Anyone who hands in that survivor's ID card to the clerk collects it.</p>
+<p>The bounty clerk in the market hall lets you put a price on another survivor. Anyone who hands in that survivor's ID card to the clerk collects it.</p>
 <ol class="steps">
-  <li><div><strong>Post a bounty.</strong> Talk to the bounty clerk on the ship, open the bounty board, search for a survivor the server has seen and set a reward. It costs a 5,000 fee on top of the reward. The fee is never refunded.</div></li>
+  <li><div><strong>Post a bounty.</strong> Talk to the bounty clerk in the market hall, open the bounty board, search for a survivor the server has seen and set a reward. It costs a 5,000 fee on top of the reward. The fee is never refunded.</div></li>
   <li><div><strong>Hunt.</strong> A survivor's ID card is on their body when they die. Take it. You cannot claim your own card, a card from your own group, or a bounty you posted yourself.</div></li>
   <li><div><strong>Hand it in.</strong> Give the ID card to the bounty clerk. You are paid the bounties on that survivor, minus 25%. The card is used up and cannot be handed in twice.</div></li>
 </ol>
@@ -965,7 +1183,7 @@ ${note('Being switched on', '<p>The bot is being turned on one channel at a time
   <dt>infographics</dt><dd>One-picture guides to server features, with an index that jumps to each one. The first is #safeupgrades, the Personal Stash Safe upgrades.</dd>
   <dt>notification-roles</dt><dd>Pick the pings you want. See below.</dd>
   <dt>link-account</dt><dd>Link your Discord to your survivor. See above.</dd>
-  <dt>server-status</dt><dd>One message that updates itself: online or offline, players, the next restart and the restart schedule.</dd>
+  <dt>server-status</dt><dd>One message that updates itself: online or offline, and how many players are on.</dd>
   <dt>events</dt><dd>Airdrops, crash sites, bosses, keycard room waves and the weekly event as they happen.</dd>
   <dt>killfeed</dt><dd>Who killed whom, with what weapon, from how far and where the hit landed. It never shows a position.</dd>
   <dt>mod-updates</dt><dd>A post when the mods you need to download change.</dd>
@@ -1011,8 +1229,11 @@ ${table(['Category', 'What to bring'], [
 <p>The bot does not send raid alerts. They come from the raid alarm item in the game.</p>`,
 })
 
+// THE STORY
+addLorePages(pages)
+
 // ordering for the home index
-const ORDER = ['getting-started', 'server-info', 'survival', 'food', 'death-respawn', 'recipes', 'combining', 'raiding', 'keycards', 'map', 'events', 'koth', 'hunting', 'factions', 'quests', 'market', 'rarity', 'discord', 'faq', 'credits']
+const ORDER = ['getting-started', 'server-info', 'survival', 'food', 'death-respawn', 'recipes', 'combining', 'raiding', 'keycards', 'labs', 'research-facility', 'map', 'events', 'koth', 'hunting', 'factions', 'quests', 'market', 'rarity', 'lore', 'discord', 'faq', 'credits']
 export const home = pages.find((p) => p.slug === '')
 const BLURB = {
   'getting-started': 'Spawn, starter kit, quests and your first trader.',
@@ -1022,21 +1243,24 @@ const BLURB = {
   combining: 'Drag one item onto another: attach, repair, fill, transform.',
   raiding: 'Charges, fuse times and how many a door takes.',
   keycards: 'Fifteen card colors, thirty crates and fifteen keycard room doors.',
-  map: 'Traders, keycard room doors, quest givers and helicopter pickups.',
+  labs: 'Four dark labs, one power switch each and five locked rooms.',
+  'research-facility': 'Three keycards, one sealed gate and a free opening every 2.5 hours.',
+  map: 'The vehicle trader, keycard room doors, quest givers and trader extracts.',
   koth: 'Six hills, a capture meter and a crate for the winner.',
   factions: 'Computer-run crews that roam, build and fight back.',
-  quests: 'The welcome chain and what BARTER means.',
-  market: 'The trader window, the cart and sell-only items.',
+  quests: 'A story in eight chapters, daily jobs and who to talk to.',
+  market: 'The market hall, the trader window and the Black Market.',
   rarity: 'Eight strip colors, from junk to exotic.',
-  'server-info': 'Restart times and the rules for bases and groups.',
+  lore: 'What happened to Chernarus, in one minute or nine chapters.',
+  'server-info': 'When the server restarts, and the rules for bases and groups.',
   food: 'What traders sell, and how meat and fish sell.',
   events: 'Airdrops, crash sites, bosses, the weekly event and more.',
-  hunting: 'The Hunter on the ship, pelts and hunting quests.',
+  hunting: 'The Hunter in the market hall, pelts and hunting quests.',
   discord: 'Linking, tickets, alert roles and voice rooms.',
   faq: 'Short answers to the usual questions.',
   credits: 'Whose work the server runs on.',
 }
-const ICON = { recipes: 'recipes', combining: 'recipes', raiding: 'raiding', keycards: 'raiding', koth: 'koth', factions: 'factions', hunting: 'hunting', food: 'hunting', quests: 'quests', events: 'events', map: 'map' }
+const ICON = { recipes: 'recipes', combining: 'recipes', raiding: 'raiding', keycards: 'raiding', labs: 'raiding', 'research-facility': 'raiding', koth: 'koth', factions: 'factions', hunting: 'hunting', food: 'hunting', quests: 'quests', events: 'events', map: 'map' }
 const logItems = ORDER.map((s) => {
   const p = pages.find((x) => x.slug === s)
   return `<li><a href="@/${s}/"><span class="fq">${ICON[s] ? `<i class="cat" style="--i:url(@/img/icons/${ICON[s]}.svg)"></i>` : ''}</span><span class="ti">${esc(p.nav || p.title)}</span><span class="de">${esc(BLURB[s] || p.desc)}</span><span class="go" aria-hidden="true">&rarr;</span></a></li>`

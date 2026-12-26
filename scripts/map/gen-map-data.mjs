@@ -15,7 +15,13 @@ const rd = (f) => JSON.parse(fs.readFileSync(path.join(prof, f), 'utf8'))
 const placementsFile = arg('keycards', setting('WIKI_KEYCARDS_FILE')) || path.join(prof, 'DeadSignal_Keycards/placements.json')
 const placements = JSON.parse(fs.readFileSync(placementsFile, 'utf8'))
 // Only the doors are read. Chests and loot spots are never touched, except to build the guard list below.
-const doors = placements.doors.map((d) => ({ id: d.id, position: d.position, accepted: d.accepted }))
+// One door per card color, the first in the file. Further doors of a color are left for players to find.
+const seenCards = new Set()
+const doors = placements.doors
+  .map((d) => ({ id: d.id, position: d.position, accepted: d.accepted }))
+  // A door that takes a named card (the oil rig) is not a color door and is not published.
+  .filter((d) => /RFIDCard_\w+$/.test(d.accepted?.[0] || ''))
+  .filter((d) => { const c = d.accepted?.[0]; if (seenCards.has(c)) return false; seenCards.add(c); return true })
 const secretSpots = [...(placements.chests || []), ...(placements.lootSpots || [])].flatMap((o) => {
   const p = o.position || o.pos || (Array.isArray(o) ? o : null)
   return p ? [Math.round(p[0]), Math.round(p[2] ?? p[1])] : []
@@ -24,7 +30,8 @@ const CARD_COLOURS = { green: '#22c55e', blue: '#3b82f6', red: '#ef4444', black:
 const CARD_ORDER = Object.keys(CARD_COLOURS)
 
 const map = rd('DeadSignal/Map/settings.json')
-const zones = rd('DeadSignal_SafeZone/settings.json').zones
+// The market hall is reached by a pad and lies off the map on purpose, so its zone is not published.
+const zones = rd('DeadSignal_SafeZone/settings.json').zones.filter((z) => !/market hall/i.test(z.name || ''))
 const quest = rd('DeadSignal/Quest/quests.json').npcs
 const towns = JSON.parse(fs.readFileSync(new URL('../../data/towns.json', import.meta.url), 'utf8'))
 
@@ -32,10 +39,10 @@ const rgb = (c) => '#' + (c >>> 0).toString(16).slice(2).padStart(6, '0')
 const r = (n) => Math.round(n)
 
 const layers = [
-  { id: 'places', name: 'Traders and places', note: 'The car trader, the helicopter trader and helicopter pickups.', on: true },
-  { id: 'vaults', name: 'Keycard rooms', note: 'Doors of all 15 keycard rooms, one per card color. What is inside is not marked.', on: true },
+  { id: 'places', name: 'Traders and places', note: 'The vehicle trader and the helicopters to the market ship.', on: true },
+  { id: 'vaults', name: 'Keycard rooms', note: 'One keycard room door per card color. What is inside is not marked.', on: true },
   { id: 'quests', name: 'Quest givers', note: 'People who hand out quests.', on: true },
-  { id: 'safe', name: 'Safe zones', note: 'Green areas, including the Krasnostav Safe Zone. No raiding and no damage inside.', on: true },
+  { id: 'safe', name: 'Safe zone', note: 'The market ship. No raiding and no damage inside. The market hall you reach from its deck is safe too.', on: true },
   { id: 'towns', name: 'Town names', note: 'Cities and villages.', on: true },
 ]
 
@@ -43,10 +50,10 @@ const pts = []
 const KIND = { 62: 'vehicles', 16: 'extract' }
 let n = 0
 for (const m of map.serverMarkers) {
-  if (/vault/i.test(m.label)) continue
+  if (/vault|keycard room/i.test(m.label)) continue
   const vault = false
   const kind = vault ? 'vault' : /helicopter trader/i.test(m.label) ? 'air' : /extract/i.test(m.label) ? 'heli' : KIND[m.icon] || 'place'
-  pts.push({ id: 'p' + n++, l: vault ? 'vaults' : 'places', k: kind, n: m.label.replace(/ - /g, ', '), x: r(m.position[0]), z: r(m.position[2]), c: rgb(m.color) })
+  pts.push({ id: 'p' + n++, l: vault ? 'vaults' : 'places', k: kind, n: m.label, x: r(m.position[0]), z: r(m.position[2]), c: rgb(m.color) })
 }
 const doorPins = doors.map((d) => {
   const card = /RFIDCard_(\w+)$/.exec(d.accepted?.[0] || '')?.[1]?.toLowerCase()
